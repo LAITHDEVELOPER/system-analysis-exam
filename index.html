@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Systems Analysis – Exam Mode (Ch 1-3) - All Types</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    body {
+      background: #eef2f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .exam-container {
+      max-width: 1000px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 12px 24px -10px rgba(0,0,0,0.12);
+      overflow: hidden;
+    }
+    .exam-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 18px 20px 12px 20px;
+      border-bottom: 1px solid #e9edf2;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .institution {
+      font-size: 26px;
+      font-weight: 700;
+      background: linear-gradient(135deg,#0b2b4d,#1a4a7a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+    .timer-area {
+      background: #f8fafc;
+      padding: 5px 14px;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+    .time-left-text {
+      font-weight: 600;
+      color: #0f3b5c;
+    }
+    #timerDisplay {
+      font-family: monospace;
+      font-weight: 700;
+      font-size: 1.2rem;
+      background: #fff1e6;
+      padding: 3px 10px;
+      border-radius: 30px;
+      color: #c2410c;
+    }
+    .question-progress {
+      padding: 16px 20px 0 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .question-badge {
+      background: #eef2ff;
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #1e4a76;
+    }
+    .question-body {
+      padding: 16px 20px 20px 20px;
+    }
+    .question-text {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: #0b2b3b;
+      white-space: pre-wrap;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #fbfdff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 12px 16px;
+      cursor: pointer;
+    }
+    .option-item:hover {
+      background: #f6fafe;
+    }
+    input[type="radio"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #1e6f9f;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .option-letter {
+      font-weight: 700;
+      font-size: 1.1rem;
+      min-width: 32px;
+      color: #2c6496;
+    }
+    .option-text {
+      font-size: 0.95rem;
+      color: #1f2e3a;
+      flex: 1;
+      white-space: pre-wrap;
+    }
+    .correct-user-choice {
+      background: #d4edda;
+      border-color: #2b8c4a;
+    }
+    .wrong-user-choice {
+      background: #f8d7da;
+      border-color: #dc3545;
+    }
+    .correct-answer-display {
+      background: #d4edda;
+      border-color: #2b8c4a;
+    }
+    .feedback-icon {
+      margin-left: 8px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+    .icon-correct { color: #155724; }
+    .icon-wrong { color: #721c24; }
+    .action-buttons {
+      padding: 8px 20px 20px 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-top: 1px solid #edf2f7;
+    }
+    .nav-buttons {
+      display: flex;
+      gap: 16px;
+    }
+    .nav-btn {
+      background: #f1f4f9;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #1e4663;
+    }
+    .nav-btn-primary {
+      background: #1e6f9f;
+      color: white;
+    }
+    .submit-btn {
+      background: #2b6e3b;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .result-area {
+      padding: 18px 20px 24px;
+      background: #f8fafc;
+      border-top: 1px solid #e2edf7;
+      text-align: center;
+    }
+    footer {
+      font-size: 11px;
+      text-align: center;
+      padding: 14px;
+      color: #8ba0b0;
+    }
+    @media (max-width: 550px) {
+      body { padding: 12px; }
+      .exam-header { padding: 14px 16px 10px; }
+      .institution { font-size: 22px; }
+      .question-progress, .question-body, .action-buttons { padding-left: 16px; padding-right: 16px; }
+      .question-text { font-size: 1.25rem; }
+      .option-item { padding: 10px 12px; }
+      .option-letter { font-size: 1rem; min-width: 28px; }
+      .option-text { font-size: 0.9rem; }
+      .nav-btn, .submit-btn { padding: 8px 18px; font-size: 0.8rem; }
+      .timer-area { font-size: 0.75rem; }
+      #timerDisplay { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="exam-container" id="examApp">
+  <div class="exam-header">
+    <div class="institution">AAU</div>
+    <div class="timer-area"><span>⏱️</span><span class="time-left-text">Time left</span><span id="timerDisplay">60:00</span></div>
+  </div>
+  <div class="question-progress">
+    <div class="question-badge">Question <span id="currentQNumber">1</span> of <span id="totalQCount">68</span></div>
+    <div id="statusMsg"></div>
+  </div>
+  <div class="question-body">
+    <div class="question-text" id="questionText">Loading exam...</div>
+    <div class="options-list" id="optionsContainer"></div>
+  </div>
+  <div class="action-buttons">
+    <button class="nav-btn" id="clearChoiceBtn">🗑️ Clear choice</button>
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn">◀ Previous</button>
+      <button class="nav-btn nav-btn-primary" id="nextBtn">Next ▶</button>
+    </div>
+  </div>
+  <div style="padding: 0 20px 20px 20px; text-align: right;"><button class="submit-btn" id="submitExamBtn">📝 Submit Exam</button></div>
+  <div id="resultPanel" class="result-area" style="display: none;"></div>
+  <footer><h3>© Developed By Laith Arabiat</h3></footer>
+</div>
+
+<script>
+// ==================== SAME QUESTION BANK AS STUDY MODE (68 questions) ====================
+const RAW_QUESTIONS = [
+  // Chapter 1 existing
+  { text: "Which of the following best defines a system?", options: ["A collection of hardware devices", "A collection of elements that interact to achieve a goal", "A single software program", "A network of computers"], correctText: "A collection of elements that interact to achieve a goal" },
+  { text: "What are the four key properties of a system?", options: ["Input, output, process, feedback", "Elements, environment, interaction, goals", "Data, information, knowledge, wisdom", "Hardware, software, data, people"], correctText: "Elements, environment, interaction, goals" },
+  { text: "Raw facts such as numbers or text before processing are called:", options: ["Information", "Knowledge", "Data", "Wisdom"], correctText: "Data" },
+  { text: "Processed data that is meaningful and useful is called:", options: ["Data", "Information", "Wisdom", "Knowledge"], correctText: "Information" },
+  { text: "True or False: An Information Technology (IT) is the same as an Information System (IS).", options: ["True", "False"], correctText: "False" },
+  { text: "Which of the following is a characteristic of an Information System?", options: ["Effective processing", "Flexibility", "User satisfaction", "All of the above"], correctText: "All of the above" },
+  { text: "Top managers typically need information about:", options: ["Daily transactions", "Economic forecasts and strategic plans", "Employee schedules", "Inventory levels"], correctText: "Economic forecasts and strategic plans" },
+  { text: "Who oversees operational employees and carries out day-to-day functions?", options: ["Top managers", "Middle managers", "Supervisors and team leaders", "Operational employees"], correctText: "Supervisors and team leaders" },
+  { text: "Which IT department function involves data design, management, security, and backup?", options: ["Network administration", "Database administration", "Web support", "Quality assurance"], correctText: "Database administration" },
+  { text: "The most valuable skill of a systems analyst is:", options: ["Programming", "Ability to listen", "Hardware maintenance", "Financial analysis"], correctText: "Ability to listen" },
+  { text: "CASE tools are used for:", options: ["Computer-Aided Software Engineering", "Cost Analysis and Scheduling", "Communication and Security", "Data entry"], correctText: "Computer-Aided Software Engineering" },
+  { text: "Which phase of SDLC produces the system requirements document?", options: ["Systems Planning", "Systems Analysis", "Systems Design", "Systems Implementation"], correctText: "Systems Analysis" },
+  { text: "The SDLC phase where programs are written and tested is:", options: ["Systems Analysis", "Systems Design", "Systems Implementation", "Systems Support"], correctText: "Systems Implementation" },
+  { text: "List the five phases of SDLC in order (as a multiple choice):", options: ["Planning, Analysis, Design, Implementation, Support", "Analysis, Planning, Design, Support, Implementation", "Design, Planning, Analysis, Implementation, Support", "Planning, Design, Analysis, Support, Implementation"], correctText: "Planning, Analysis, Design, Implementation, Support" },
+  // Chapter 2 existing
+  { text: "The term 'business case' refers to:", options: ["A legal document", "The reasons or justification for a proposal", "A type of software", "A hardware specification"], correctText: "The reasons or justification for a proposal" },
+  { text: "SWOT analysis stands for:", options: ["Strengths, Weaknesses, Opportunities, Threats", "System, Workflow, Organization, Technology", "Schedule, Work, Objectives, Time", "Software, Hardware, Output, Input"], correctText: "Strengths, Weaknesses, Opportunities, Threats" },
+  { text: "Which of the following is an internal factor affecting IT projects?", options: ["Competitors", "Government regulations", "Strategic plan", "The economy"], correctText: "Strategic plan" },
+  { text: "A systems request is typically initiated by:", options: ["Only the IT department", "Only top management", "Any stakeholder with a business need", "External auditors"], correctText: "Any stakeholder with a business need" },
+  { text: "Which feasibility study asks: 'Does management support the project?'", options: ["Technical feasibility", "Economic feasibility", "Operational feasibility", "Schedule feasibility"], correctText: "Operational feasibility" },
+  { text: "Technical feasibility examines:", options: ["User acceptance", "Hardware, software, and network resources", "Cost-benefit analysis", "Project timeline"], correctText: "Hardware, software, and network resources" },
+  { text: "Economic feasibility primarily focuses on:", options: ["User satisfaction", "Costs and benefits", "Legal requirements", "System security"], correctText: "Costs and benefits" },
+  { text: "Schedule feasibility evaluates:", options: ["Whether the project can be completed in a reasonable time", "If users like the system", "If the technology is available", "If the budget is sufficient"], correctText: "Whether the project can be completed in a reasonable time" },
+  { text: "What is the first step in a preliminary investigation?", options: ["Define project scope", "Perform fact-finding", "Understand the problem or opportunity", "Present results to management"], correctText: "Understand the problem or opportunity" },
+  { text: "A fishbone diagram is used to:", options: ["Display project schedule", "Show causes of a problem", "Calculate critical path", "Design user interface"], correctText: "Show causes of a problem" },
+  { text: "Which fact-finding technique involves watching workers perform tasks?", options: ["Interview", "Document review", "Observation", "Survey"], correctText: "Observation" },
+  { text: "Pareto chart is used to:", options: ["Display causes of a problem in priority order", "Show correlation between variables", "Draw network diagrams", "Create Gantt charts"], correctText: "Display causes of a problem in priority order" },
+  { text: "True or False: A nondiscretionary project is one where management has no choice but to implement it.", options: ["True", "False"], correctText: "True" },
+  // Chapter 3 existing
+  { text: "The three legs of the project triangle are:", options: ["Quality, risk, scope", "Cost, scope, time", "People, process, technology", "Planning, analysis, design"], correctText: "Cost, scope, time" },
+  { text: "Which project management activity involves identifying tasks and estimating completion time?", options: ["Project scheduling", "Project planning", "Project monitoring", "Project reporting"], correctText: "Project planning" },
+  { text: "A Work Breakdown Structure (WBS) is used to:", options: ["Break a project into smaller tasks", "Calculate the budget", "Hire team members", "Write the final report"], correctText: "Break a project into smaller tasks" },
+  { text: "A Gantt chart displays:", options: ["Task dependencies using boxes and arrows", "Planned and actual progress on a timeline", "Critical path only", "Risk probability"], correctText: "Planned and actual progress on a timeline" },
+  { text: "What does PERT stand for?", options: ["Project Evaluation and Review Technique", "Program Evaluation and Review Technique", "Project Estimation and Reporting Tool", "Process Evaluation and Resource Tracking"], correctText: "Program Evaluation and Review Technique" },
+  { text: "A PERT/CPM chart is best suited for:", options: ["Simple projects with few tasks", "Complex projects with many task interdependencies", "Only financial projects", "Only software development"], correctText: "Complex projects with many task interdependencies" },
+  { text: "When a task cannot start until another task is completed, this is called:", options: ["Multiple successor task", "Dependent task", "Predecessor task", "Concurrent task"], correctText: "Dependent task" },
+  { text: "When a task requires two or more prior tasks to be completed before it can start, this is called:", options: ["Dependent task", "Multiple successor tasks", "Multiple predecessor tasks", "Critical task"], correctText: "Multiple predecessor tasks" },
+  { text: "The critical path is:", options: ["The shortest path in a network", "The series of tasks that, if delayed, will delay the entire project", "The most expensive tasks", "The tasks assigned to the project manager"], correctText: "The series of tasks that, if delayed, will delay the entire project" },
+  { text: "If a task on the critical path is delayed by 2 days, the project will be delayed by:", options: ["0 days", "1 day", "2 days", "Depends on other tasks"], correctText: "2 days" },
+  { text: "A structured walkthrough is a:", options: ["Formal presentation to executives", "Peer review of a team member's work", "Budget approval meeting", "Software testing technique"], correctText: "Peer review of a team member's work" },
+  { text: "Which software is commonly used for project management and holds dominant market share?", options: ["Excel", "Microsoft Project", "Visio", "Access"], correctText: "Microsoft Project" },
+  { text: "Risk management includes which steps?", options: ["Identify, analyze, respond, monitor", "Plan, execute, close", "Design, code, test", "Initiate, plan, control"], correctText: "Identify, analyze, respond, monitor" },
+  { text: "Given the following tasks: A (duration 2 days), B (duration 4 days, depends on A), C (duration 3 days, depends on B). What is the total project duration?", options: ["5 days", "6 days", "7 days", "9 days"], correctText: "9 days" },
+  { text: "In a PERT chart, which task pattern is shown by: 'When Task X is finished, start Tasks Y and Z at the same time'?", options: ["Dependent tasks", "Multiple successor tasks", "Multiple predecessor tasks", "Critical path"], correctText: "Multiple successor tasks" },
+  { text: "In a PERT chart, a box (node) typically contains:", options: ["Task name, ID, duration, start and finish", "Only task name", "Only duration", "Cost and resources"], correctText: "Task name, ID, duration, start and finish" },
+  { text: "True or False: In a Gantt chart, time is usually displayed on the horizontal axis.", options: ["True", "False"], correctText: "True" },
+  { text: "A milestone in project management represents:", options: ["A small task", "A significant achievement or completion of a major deliverable", "The total budget", "The project manager's signature"], correctText: "A significant achievement or completion of a major deliverable" },
+  { text: "Which view in Microsoft Project shows tasks as an overlay on a calendar?", options: ["Gantt chart", "Network diagram", "Calendar view", "Task usage"], correctText: "Calendar view" },
+  { text: "Qualitative risk analysis evaluates:", options: ["Impact in dollars", "Probability and degree of impact", "Only schedule delays", "Only technical issues"], correctText: "Probability and degree of impact" },
+  { text: "The project manager's most important role when problems occur is:", options: ["Blame the team", "Handle the situation resourcefully", "Ignore the problem", "Ask for more budget"], correctText: "Handle the situation resourcefully" },
+  { text: "A company wants to develop a new system. The project must be completed within 6 months due to a government deadline. Which feasibility factor is most constrained?", options: ["Operational", "Technical", "Economic", "Schedule"], correctText: "Schedule" },
+  { text: "Which of the following is an example of an intangible benefit?", options: ["Reduced operational costs", "Increased sales", "Improved customer satisfaction", "Lower hardware costs"], correctText: "Improved customer satisfaction" },
+  { text: "The primary deliverable of the systems analysis phase is:", options: ["System design specification", "System requirements document", "Working software", "Training manual"], correctText: "System requirements document" },
+  { text: "During which SDLC phase is the new system installed and made operational?", options: ["Systems Planning", "Systems Analysis", "Systems Design", "Systems Implementation"], correctText: "Systems Implementation" },
+  { text: "True or False: The project scope should be defined as vaguely as possible to allow flexibility.", options: ["True", "False"], correctText: "False" },
+  { text: "A constraint that limits the project because of a fixed budget is called:", options: ["Time constraint", "Cost constraint", "Scope constraint", "Technical constraint"], correctText: "Cost constraint" },
+  // New fill-in-blank, list, Gantt/PERT
+  { text: "Fill in the blank: A ______ is a specific recognizable reference point in a project that represents a significant achievement.", options: ["Milestone", "Task", "Deliverable", "Phase"], correctText: "Milestone" },
+  { text: "Fill in the blank: ______ feasibility examines whether the company has the necessary hardware, software, and network resources.", options: ["Operational", "Technical", "Economic", "Schedule"], correctText: "Technical" },
+  { text: "Fill in the blank: The ______ shows the planned and actual progress of a project over time.", options: ["PERT chart", "Gantt chart", "Network diagram", "Pareto chart"], correctText: "Gantt chart" },
+  { text: "Fill in the blank: In a PERT chart, a box that represents a task is called a ______.", options: ["Node", "Milestone", "Bar", "Event"], correctText: "Node" },
+  { text: "Which of the following correctly lists the four properties of a system?", options: ["Elements, environment, interaction, goals", "Input, process, output, feedback", "Hardware, software, data, people", "Planning, analysis, design, implementation"], correctText: "Elements, environment, interaction, goals" },
+  { text: "List the four types of feasibility studied in preliminary investigation:", options: ["Operational, technical, economic, schedule", "Cost, time, quality, scope", "Hardware, software, people, data", "Planning, analysis, design, support"], correctText: "Operational, technical, economic, schedule" },
+  { text: "Which of the following are the three legs of the project triangle?", options: ["Cost, scope, time", "Quality, risk, resources", "People, process, technology", "Budget, schedule, quality"], correctText: "Cost, scope, time" },
+  { text: "List the five phases of the Systems Development Life Cycle (SDLC) in correct order:", options: ["Planning, Analysis, Design, Implementation, Support", "Analysis, Design, Planning, Implementation, Support", "Design, Planning, Analysis, Support, Implementation", "Planning, Design, Analysis, Implementation, Support"], correctText: "Planning, Analysis, Design, Implementation, Support" },
+  { text: "Which of the following Gantt charts correctly represents the schedule for three tasks: Task A (duration 2 days), Task B (duration 3 days, depends on A), Task C (duration 1 day, depends on B)? (Assume project starts at day 1)", options: ["Chart 1: A: days 1-2, B: days 2-4, C: days 4-5", "Chart 2: A: days 1-2, B: days 3-5, C: days 6-7", "Chart 3: A: days 1-2, B: days 1-3, C: days 4-5", "Chart 4: A: days 1-2, B: days 2-5, C: days 5-6"], correctText: "Chart 2: A: days 1-2, B: days 3-5, C: days 6-7" },
+  { text: "In a PERT chart, if Task 3 cannot start until both Task 1 and Task 2 are completed, this pattern is called:", options: ["Dependent task", "Multiple successor tasks", "Multiple predecessor tasks", "Concurrent tasks"], correctText: "Multiple predecessor tasks" }
+];
+
+function shuffleArray(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+let examQuestions = RAW_QUESTIONS.map(q => {
+  const shuffledOpts = shuffleArray([...q.options]);
+  return { text: q.text, options: shuffledOpts, correctText: q.correctText };
+});
+
+const total = examQuestions.length;
+let currentIndex = 0;
+let userSelections = new Array(total).fill(null);
+
+const questionTextEl = document.getElementById("questionText");
+const optionsContainer = document.getElementById("optionsContainer");
+const currentQSpan = document.getElementById("currentQNumber");
+const totalQSpan = document.getElementById("totalQCount");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const clearBtn = document.getElementById("clearChoiceBtn");
+const submitBtn = document.getElementById("submitExamBtn");
+const resultPanel = document.getElementById("resultPanel");
+const timerDisplay = document.getElementById("timerDisplay");
+
+totalQSpan.textContent = total;
+let timeSeconds = 60 * 60;
+let timerInterval = null;
+
+function formatTime(sec) {
+  let mins = Math.floor(sec / 60);
+  let remain = sec % 60;
+  return `${mins.toString().padStart(2,'0')}:${remain.toString().padStart(2,'0')}`;
+}
+function startTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    if (timeSeconds <= 0) {
+      clearInterval(timerInterval);
+      timerDisplay.textContent = "00:00";
+      alert("Time is up! Submitting exam.");
+      finishExam();
+    } else {
+      timeSeconds--;
+      timerDisplay.textContent = formatTime(timeSeconds);
+    }
+  }, 1000);
+}
+function stopTimer() { if (timerInterval) clearInterval(timerInterval); timerInterval = null; }
+function finishExam() {
+  stopTimer();
+  let score = 0;
+  for (let i = 0; i < total; i++) if (userSelections[i] && userSelections[i] === examQuestions[i].correctText) score++;
+  resultPanel.style.display = "block";
+  resultPanel.innerHTML = `<div style="background:#e6f3e6; padding:14px; border-radius:50px;">✅ Exam submitted! Score: ${score} / ${total} (${Math.round(score/total*100)}%)</div>`;
+  prevBtn.disabled = nextBtn.disabled = clearBtn.disabled = submitBtn.disabled = true;
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+}
+function applyFeedback() {
+  const selected = userSelections[currentIndex];
+  const correctAns = examQuestions[currentIndex].correctText;
+  const items = document.querySelectorAll('.option-item');
+  items.forEach(div => { div.classList.remove('correct-user-choice','wrong-user-choice','correct-answer-display'); const icon = div.querySelector('.feedback-icon'); if(icon) icon.remove(); });
+  if (!selected) return;
+  const isUserCorrect = (selected === correctAns);
+  items.forEach(div => {
+    const optSpan = div.querySelector('.option-text');
+    let optText = optSpan.innerText.replace(/[✓✗]/g,'').trim();
+    if (optText === correctAns) {
+      div.classList.add('correct-answer-display');
+      if (!div.querySelector('.feedback-icon')) { let ic = document.createElement('span'); ic.className = 'feedback-icon icon-correct'; ic.innerHTML = ' ✓'; optSpan.appendChild(ic); }
+    }
+  });
+  items.forEach(div => {
+    const optSpan = div.querySelector('.option-text');
+    let optText = optSpan.innerText.replace(/[✓✗]/g,'').trim();
+    if (optText === selected) {
+      if (isUserCorrect) { div.classList.add('correct-user-choice'); if (!div.querySelector('.feedback-icon')) { let ic = document.createElement('span'); ic.className = 'feedback-icon icon-correct'; ic.innerHTML = ' ✓'; optSpan.appendChild(ic); } }
+      else { div.classList.add('wrong-user-choice'); if (!div.querySelector('.feedback-icon')) { let ic = document.createElement('span'); ic.className = 'feedback-icon icon-wrong'; ic.innerHTML = ' ✗'; optSpan.appendChild(ic); } }
+    }
+  });
+}
+function renderCurrent() {
+  const q = examQuestions[currentIndex];
+  questionTextEl.textContent = q.text;
+  const letters = ['A','B','C','D'];
+  let html = '';
+  q.options.forEach((opt, idx) => {
+    const letter = letters[idx];
+    const checked = (userSelections[currentIndex] === opt);
+    html += `<div class="option-item"><input type="radio" name="questionOption" value="${escapeHtml(opt)}" id="opt_${idx}" ${checked ? 'checked' : ''}><span class="option-letter">${letter}.</span><span class="option-text">${escapeHtml(opt)}</span></div>`;
+  });
+  optionsContainer.innerHTML = html;
+  currentQSpan.textContent = currentIndex+1;
+  document.querySelectorAll('input[name="questionOption"]').forEach(radio => radio.addEventListener('change', (e) => { userSelections[currentIndex] = e.target.value; applyFeedback(); }));
+  document.querySelectorAll('.option-item').forEach(item => item.addEventListener('click', (e) => { const radio = item.querySelector('input[type="radio"]'); if(radio && !radio.checked){ radio.checked=true; userSelections[currentIndex]=radio.value; const ev=new Event('change'); radio.dispatchEvent(ev); } }));
+  if (userSelections[currentIndex]) applyFeedback();
+}
+function escapeHtml(str) { return str.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
+function clearChoice() { userSelections[currentIndex] = null; renderCurrent(); }
+function navigate(delta) {
+  let newIdx = currentIndex + delta;
+  if (newIdx >=0 && newIdx < total) { currentIndex = newIdx; renderCurrent(); }
+  nextBtn.textContent = (currentIndex === total-1) ? "⏩ Last" : "Next ▶";
+}
+prevBtn.onclick = () => navigate(-1);
+nextBtn.onclick = () => { if (currentIndex < total-1) navigate(1); };
+clearBtn.onclick = clearChoice;
+submitBtn.onclick = () => { if(confirm("Submit exam? You cannot change answers after.")) finishExam(); };
+renderCurrent();
+startTimer();
+</script>
+</body>
+</html>
