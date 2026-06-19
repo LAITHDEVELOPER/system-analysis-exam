@@ -1,431 +1,1371 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
-  <title>Systems Analysis – Exam Mode (Ch 1-3) - All Types</title>
-  <link rel="apple-touch-icon" href="https://i.postimg.cc/pVFWf3ZH/IMG-9797.png">
-<link rel="icon" href="https://i.postimg.cc/pVFWf3ZH/IMG-9797.png">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: system-ui, 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    body {
-      background: #eef2f5;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-    .exam-container {
-      max-width: 1000px;
-      width: 100%;
-      background: #ffffff;
-      border-radius: 28px;
-      box-shadow: 0 12px 24px -10px rgba(0,0,0,0.12);
-      overflow: hidden;
-    }
-    .exam-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 18px 20px 12px 20px;
-      border-bottom: 1px solid #e9edf2;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .institution {
-      font-size: 26px;
-      font-weight: 700;
-      background: linear-gradient(135deg,#0b2b4d,#1a4a7a);
-      background-clip: text;
-      -webkit-background-clip: text;
-      color: transparent;
-    }
-    .timer-area {
-      background: #f8fafc;
-      padding: 5px 14px;
-      border-radius: 50px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-    }
-    .time-left-text {
-      font-weight: 600;
-      color: #0f3b5c;
-    }
-    #timerDisplay {
-      font-family: monospace;
-      font-weight: 700;
-      font-size: 1.2rem;
-      background: #fff1e6;
-      padding: 3px 10px;
-      border-radius: 30px;
-      color: #c2410c;
-    }
-    .question-progress {
-      padding: 16px 20px 0 20px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .question-badge {
-      background: #eef2ff;
-      padding: 4px 14px;
-      border-radius: 30px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #1e4a76;
-    }
-    .question-body {
-      padding: 16px 20px 20px 20px;
-    }
-    .question-text {
-      font-size: 1.4rem;
-      font-weight: 600;
-      margin-bottom: 24px;
-      color: #0b2b3b;
-      white-space: pre-wrap;
-    }
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 28px;
-    }
-    .option-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #fbfdff;
-      border: 1px solid #e2e8f0;
-      border-radius: 20px;
-      padding: 12px 16px;
-      cursor: pointer;
-    }
-    .option-item:hover {
-      background: #f6fafe;
-    }
-    input[type="radio"] {
-      width: 20px;
-      height: 20px;
-      accent-color: #1e6f9f;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    .option-letter {
-      font-weight: 700;
-      font-size: 1.1rem;
-      min-width: 32px;
-      color: #2c6496;
-    }
-    .option-text {
-      font-size: 0.95rem;
-      color: #1f2e3a;
-      flex: 1;
-      white-space: pre-wrap;
-    }
-    .correct-user-choice {
-      background: #d4edda;
-      border-color: #2b8c4a;
-    }
-    .wrong-user-choice {
-      background: #f8d7da;
-      border-color: #dc3545;
-    }
-    .correct-answer-display {
-      background: #d4edda;
-      border-color: #2b8c4a;
-    }
-    .feedback-icon {
-      margin-left: 8px;
-      font-weight: bold;
-      font-size: 0.95rem;
-    }
-    .icon-correct { color: #155724; }
-    .icon-wrong { color: #721c24; }
-    .action-buttons {
-      padding: 8px 20px 20px 20px;
-      display: flex;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      border-top: 1px solid #edf2f7;
-    }
-    .nav-buttons {
-      display: flex;
-      gap: 16px;
-    }
-    .nav-btn {
-      background: #f1f4f9;
-      border: none;
-      padding: 10px 22px;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-      color: #1e4663;
-    }
-    .nav-btn-primary {
-      background: #1e6f9f;
-      color: white;
-    }
-    .submit-btn {
-      background: #2b6e3b;
-      color: white;
-      border: none;
-      padding: 10px 22px;
-      border-radius: 50px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      cursor: pointer;
-    }
-    .result-area {
-      padding: 18px 20px 24px;
-      background: #f8fafc;
-      border-top: 1px solid #e2edf7;
-      text-align: center;
-    }
-    footer {
-      font-size: 11px;
-      text-align: center;
-      padding: 14px;
-      color: #8ba0b0;
-    }
-    @media (max-width: 550px) {
-      body { padding: 12px; }
-      .exam-header { padding: 14px 16px 10px; }
-      .institution { font-size: 22px; }
-      .question-progress, .question-body, .action-buttons { padding-left: 16px; padding-right: 16px; }
-      .question-text { font-size: 1.25rem; }
-      .option-item { padding: 10px 12px; }
-      .option-letter { font-size: 1rem; min-width: 28px; }
-      .option-text { font-size: 0.9rem; }
-      .nav-btn, .submit-btn { padding: 8px 18px; font-size: 0.8rem; }
-      .timer-area { font-size: 0.75rem; }
-      #timerDisplay { font-size: 1rem; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Systems Analysis & Design – Exam & Study App (Ch3–6)</title>
+<link rel="icon" href="https://i.postimg.cc/j281hP5r/Chat-GPT-Image-May-10-2026-08-44-24-PM.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,'Segoe UI',sans-serif}
+body{background:#eef2f5;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.app{max-width:1000px;width:100%;background:#fff;border-radius:28px;box-shadow:0 12px 24px -10px rgba(0,0,0,.12);overflow:hidden}
+
+/* ─── HOME SCREEN ─── */
+.home{padding:36px 28px;text-align:center}
+.home h1{font-size:2rem;font-weight:800;background:linear-gradient(135deg,#0b2b4d,#1a6a9f);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.home p{color:#5a7a90;margin-bottom:32px;font-size:.95rem}
+.home-cards{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:28px}
+.home-card{background:#f0f6ff;border:2px solid #c5daf5;border-radius:20px;padding:28px 32px;cursor:pointer;transition:.2s;min-width:220px;flex:1}
+.home-card:hover{background:#dbeeff;border-color:#1a6a9f;transform:translateY(-2px)}
+.home-card h2{font-size:1.3rem;color:#0b2b4d;margin-bottom:6px}
+.home-card p{font-size:.85rem;color:#5a7a90}
+.chapter-select{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:8px}
+.ch-btn{background:#f8fafc;border:1px solid #c5d5e5;border-radius:50px;padding:7px 18px;font-size:.82rem;font-weight:600;cursor:pointer;color:#1e4663;transition:.15s}
+.ch-btn:hover,.ch-btn.active{background:#1e6f9f;color:#fff;border-color:#1e6f9f}
+.start-btn{background:#1e6f9f;color:#fff;border:none;padding:13px 38px;border-radius:50px;font-size:1rem;font-weight:700;cursor:pointer;margin-top:10px}
+.start-btn:hover{background:#155a84}
+
+/* ─── HEADER ─── */
+.exam-header{display:flex;justify-content:space-between;align-items:center;padding:16px 22px 12px;border-bottom:1px solid #e9edf2;flex-wrap:wrap;gap:10px}
+.logo{font-size:24px;font-weight:800;background:linear-gradient(135deg,#0b2b4d,#1a4a7a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.timer-box{background:#fff1e6;padding:4px 14px;border-radius:30px;font-family:monospace;font-size:1.15rem;font-weight:700;color:#c2410c}
+.mode-label{background:#eef2ff;padding:4px 14px;border-radius:30px;font-size:.8rem;font-weight:600;color:#1e4a76}
+
+/* ─── SECTION TABS (Question Type Nav) ─── */
+.type-tabs{display:flex;gap:6px;padding:12px 20px 0;flex-wrap:wrap}
+.type-tab{padding:6px 14px;border-radius:50px;font-size:.77rem;font-weight:600;border:1.5px solid #d0dce8;cursor:pointer;color:#4a6880;background:#f8fafc;transition:.15s;white-space:nowrap}
+.type-tab:hover{background:#e0edfa;border-color:#1e6f9f}
+.type-tab.active{background:#1e6f9f;color:#fff;border-color:#1e6f9f}
+.type-tab.done{border-color:#2b8c4a;color:#2b8c4a}
+
+/* ─── PROGRESS ─── */
+.progress-bar{height:4px;background:#e2e8f0;margin:8px 20px 0}
+.progress-fill{height:100%;background:#1e6f9f;border-radius:4px;transition:width .3s}
+.q-info{padding:10px 22px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.q-badge{background:#eef2ff;padding:4px 14px;border-radius:30px;font-size:.8rem;font-weight:600;color:#1e4a76}
+.score-badge{background:#d4edda;padding:4px 14px;border-radius:30px;font-size:.8rem;font-weight:600;color:#155724}
+
+/* ─── QUESTION BODY ─── */
+.q-body{padding:18px 22px 10px}
+.q-type-label{display:inline-block;background:#fef3c7;color:#92400e;font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:30px;margin-bottom:10px;letter-spacing:.4px}
+.q-text{font-size:1.3rem;font-weight:600;color:#0b2b3b;margin-bottom:20px;white-space:pre-wrap;line-height:1.5}
+
+/* ─── MCQ ─── */
+.options-list{display:flex;flex-direction:column;gap:11px;margin-bottom:20px}
+.option-item{display:flex;align-items:center;gap:12px;background:#fbfdff;border:1.5px solid #e2e8f0;border-radius:18px;padding:11px 16px;cursor:pointer;transition:.15s}
+.option-item:hover{background:#f0f7ff;border-color:#1e6f9f}
+.option-item input[type=radio]{width:19px;height:19px;accent-color:#1e6f9f;cursor:pointer;flex-shrink:0}
+.opt-letter{font-weight:700;font-size:1.05rem;min-width:28px;color:#2c6496}
+.opt-text{font-size:.93rem;color:#1f2e3a;flex:1}
+.opt-correct{background:#d4edda!important;border-color:#2b8c4a!important}
+.opt-wrong{background:#f8d7da!important;border-color:#dc3545!important}
+.opt-show-correct{background:#d4edda!important;border-color:#2b8c4a!important}
+
+/* ─── FILL BLANK ─── */
+.blank-input{border:2px solid #c5d5e5;border-radius:12px;padding:10px 14px;font-size:1rem;width:100%;max-width:500px;margin-bottom:14px;outline:none;transition:.15s}
+.blank-input:focus{border-color:#1e6f9f}
+.blank-input.correct{border-color:#2b8c4a;background:#d4edda}
+.blank-input.wrong{border-color:#dc3545;background:#f8d7da}
+.blank-check-btn{background:#1e6f9f;color:#fff;border:none;padding:9px 24px;border-radius:50px;font-weight:600;cursor:pointer;margin-bottom:14px}
+.feedback-box{padding:10px 16px;border-radius:12px;font-size:.9rem;font-weight:600;margin-bottom:12px}
+.feedback-correct{background:#d4edda;color:#155724}
+.feedback-wrong{background:#f8d7da;color:#721c24}
+
+/* ─── ENUMERATE ─── */
+.enum-list{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.enum-list li{display:flex;align-items:flex-start;gap:10px;background:#f8fafc;border:1.5px solid #e2e8f0;border-radius:14px;padding:10px 14px;font-size:.92rem;color:#1f2e3a}
+.enum-num{font-weight:700;color:#1e6f9f;min-width:24px}
+.reveal-btn{background:#f1f4f9;border:none;padding:9px 22px;border-radius:50px;font-weight:600;font-size:.85rem;cursor:pointer;color:#1e4663;margin-bottom:10px}
+.reveal-btn:hover{background:#dbeeff}
+.enum-hidden{filter:blur(4px);user-select:none;transition:.3s}
+.enum-visible{filter:none}
+
+/* ─── MATCHING ─── */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.match-col-header{font-weight:700;color:#1e6f9f;font-size:.85rem;text-transform:uppercase;letter-spacing:.5px;padding:0 4px;margin-bottom:4px}
+.match-left-item{background:#eef2ff;border:1.5px solid #c5d0f5;border-radius:12px;padding:9px 13px;font-size:.88rem;font-weight:600;color:#1e2a50;margin-bottom:8px;cursor:pointer;transition:.15s}
+.match-left-item.selected{background:#1e6f9f;color:#fff;border-color:#1e6f9f}
+.match-left-item.matched-correct{background:#d4edda;border-color:#2b8c4a;color:#155724;cursor:default}
+.match-left-item.matched-wrong{background:#f8d7da;border-color:#dc3545;color:#721c24;cursor:default}
+.match-right-item{background:#fff8ec;border:1.5px solid #f5d98a;border-radius:12px;padding:9px 13px;font-size:.88rem;color:#5a3800;margin-bottom:8px;cursor:pointer;transition:.15s}
+.match-right-item:hover{background:#fde8a0;border-color:#e0a800}
+.match-right-item.used{opacity:.4;cursor:default}
+.match-show-btn{background:#f1f4f9;border:none;padding:8px 20px;border-radius:50px;font-weight:600;font-size:.83rem;cursor:pointer;color:#1e4663;margin-bottom:10px}
+
+/* ─── PROCESS DESCRIPTION TOOLS ─── */
+.pdt-tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.pdt-tab{background:#f8fafc;border:1.5px solid #d0dce8;border-radius:50px;padding:6px 16px;font-size:.8rem;font-weight:600;cursor:pointer;color:#4a6880;transition:.15s}
+.pdt-tab:hover,.pdt-tab.active{background:#1e6f9f;color:#fff;border-color:#1e6f9f}
+.pdt-content{background:#f8fafc;border:1.5px solid #dde5ef;border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.pdt-content pre{font-family:'Courier New',monospace;font-size:.88rem;color:#1a2e3a;white-space:pre-wrap;line-height:1.7}
+.pdt-scenario{background:#fff8ec;border:1.5px solid #f5d98a;border-radius:14px;padding:14px 16px;font-size:.9rem;color:#5a3800;margin-bottom:14px;line-height:1.6}
+.pdt-label{font-weight:700;font-size:.75rem;text-transform:uppercase;letter-spacing:.5px;color:#8ba0b0;margin-bottom:6px}
+.pdt-answer-area textarea{width:100%;min-height:120px;border:2px solid #c5d5e5;border-radius:12px;padding:10px;font-family:'Courier New',monospace;font-size:.87rem;resize:vertical;outline:none}
+.pdt-answer-area textarea:focus{border-color:#1e6f9f}
+.pdt-show-sol{background:#2b6e3b;color:#fff;border:none;padding:8px 20px;border-radius:50px;font-weight:600;font-size:.83rem;cursor:pointer;margin-top:8px}
+.solution-box{background:#e8f5e9;border:1.5px solid #2b8c4a;border-radius:14px;padding:14px 16px;margin-top:12px}
+.solution-box pre{font-family:'Courier New',monospace;font-size:.85rem;color:#1b3a20;white-space:pre-wrap;line-height:1.7}
+.solution-box .solution-table{border-collapse:collapse;width:100%;font-size:.82rem}
+.solution-table th,.solution-table td{border:1px solid #2b8c4a;padding:6px 10px;text-align:center}
+.solution-table th{background:#2b8c4a;color:#fff;font-weight:700}
+
+/* ─── GANTT ─── */
+.gantt-wrap{overflow-x:auto;margin-bottom:14px}
+.gantt-table{border-collapse:collapse;min-width:640px;width:100%;font-size:.82rem}
+.gantt-table th{background:#1e4a76;color:#fff;padding:7px 10px;text-align:left;white-space:nowrap}
+.gantt-table td{border:1px solid #d0dce8;padding:6px 10px;white-space:nowrap}
+.gantt-bar{background:#1e6f9f;border-radius:4px;height:14px;display:inline-block}
+.gantt-bar-actual{background:#f59e0b;border-radius:4px;height:10px;display:inline-block;margin-top:2px}
+.gantt-q-text{font-size:1rem;font-weight:600;color:#0b2b3b;margin-bottom:12px;white-space:pre-wrap;line-height:1.5}
+.gantt-options{display:flex;flex-direction:column;gap:9px;margin-bottom:14px}
+.gantt-opt{display:flex;align-items:center;gap:10px;background:#fbfdff;border:1.5px solid #e2e8f0;border-radius:14px;padding:9px 14px;cursor:pointer}
+.gantt-opt:hover{background:#f0f7ff;border-color:#1e6f9f}
+.gantt-opt input[type=radio]{width:18px;height:18px;accent-color:#1e6f9f;cursor:pointer;flex-shrink:0}
+
+/* ─── ACTIONS ─── */
+.actions{padding:12px 22px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid #edf2f7}
+.nav-btns{display:flex;gap:12px}
+.btn{border:none;padding:10px 22px;border-radius:50px;font-weight:600;font-size:.85rem;cursor:pointer;transition:.15s}
+.btn-ghost{background:#f1f4f9;color:#1e4663}
+.btn-ghost:hover{background:#dbeeff}
+.btn-primary{background:#1e6f9f;color:#fff}
+.btn-primary:hover{background:#155a84}
+.btn-danger{background:#2b6e3b;color:#fff}
+.btn-danger:hover{background:#1e4d2b}
+.btn-clear{background:#fef3c7;color:#92400e;font-size:.8rem;padding:8px 16px}
+
+/* ─── RESULT PANEL ─── */
+.result-panel{padding:22px;text-align:center;border-top:1px solid #e2edf7;background:#f8fafc}
+.result-score{font-size:2.2rem;font-weight:800;color:#0b2b4d;margin-bottom:6px}
+.result-msg{font-size:1rem;color:#5a7a90}
+.result-breakdown{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+.rb-card{background:#fff;border:1.5px solid #d0dce8;border-radius:14px;padding:10px 18px;text-align:center;min-width:100px}
+.rb-card .rb-num{font-size:1.5rem;font-weight:800;color:#1e6f9f}
+.rb-card .rb-label{font-size:.72rem;color:#8ba0b0;font-weight:600}
+
+/* ─── STUDY EXPLANATIONS ─── */
+.study-explain{background:#e8f4fd;border:1.5px solid #1e6f9f;border-radius:14px;padding:12px 16px;margin-top:10px;font-size:.88rem;color:#0b2b3b;line-height:1.6}
+.study-explain strong{color:#0b5a8a}
+
+/* ─── FOOTER ─── */
+footer{text-align:center;padding:12px;font-size:11px;color:#8ba0b0;border-top:1px solid #edf2f7}
+
+@media(max-width:600px){
+  .match-grid{grid-template-columns:1fr}
+  .home h1{font-size:1.5rem}
+  .q-text{font-size:1.1rem}
+  .type-tabs{gap:4px}
+  .type-tab{font-size:.72rem;padding:5px 10px}
+}
+</style>
 </head>
 <body>
-<div class="exam-container" id="examApp">
-  <div class="exam-header">
-    <div class="institution">AAU</div>
-    <div class="timer-area"><span>⏱️</span><span class="time-left-text">Time left</span><span id="timerDisplay">60:00</span></div>
-  </div>
-  <div class="question-progress">
-    <div class="question-badge">Question <span id="currentQNumber">1</span> of <span id="totalQCount">68</span></div>
-    <div id="statusMsg"></div>
-  </div>
-  <div class="question-body">
-    <div class="question-text" id="questionText">Loading exam...</div>
-    <div class="options-list" id="optionsContainer"></div>
-  </div>
-  <div class="action-buttons">
-    <button class="nav-btn" id="clearChoiceBtn">🗑️ Clear choice</button>
-    <div class="nav-buttons">
-      <button class="nav-btn" id="prevBtn">◀ Previous</button>
-      <button class="nav-btn nav-btn-primary" id="nextBtn">Next ▶</button>
+<div class="app" id="app">
+
+<!-- HOME -->
+<div id="homeScreen" class="home">
+  <h1>📘 Systems Analysis & Design</h1>
+  <p>Chapters 3 – 6 · Comprehensive Exam & Study Prep</p>
+  <div class="home-cards">
+    <div class="home-card" onclick="launchMode('study')">
+      <h2>📖 Study Mode</h2>
+      <p>Instant feedback · Explanations · No timer · All question types</p>
+    </div>
+    <div class="home-card" onclick="launchMode('exam')">
+      <h2>📝 Exam Mode</h2>
+      <p>60-minute timer · Submit at end · Score report · Simulates real exam</p>
     </div>
   </div>
-  <div style="padding: 0 20px 20px 20px; text-align: right;"><button class="submit-btn" id="submitExamBtn">📝 Submit Exam</button></div>
-  <div id="resultPanel" class="result-area" style="display: none;"></div>
-  <footer><h3>© Developed By Laith Arabiat</h3></footer>
+  <div style="margin-bottom:10px;font-weight:600;color:#1e4663;font-size:.9rem">Filter chapters:</div>
+  <div class="chapter-select">
+    <button class="ch-btn active" onclick="toggleChapter(3,this)">Ch3 – Project Management</button>
+    <button class="ch-btn active" onclick="toggleChapter(4,this)">Ch4 – Requirements</button>
+    <button class="ch-btn active" onclick="toggleChapter(5,this)">Ch5 – DFD & Process Tools</button>
+    <button class="ch-btn active" onclick="toggleChapter(6,this)">Ch6 – Design Phase</button>
+  </div>
+  <br>
+  <button class="start-btn" onclick="confirmStart()">Start Selected ▶</button>
+</div>
+
+<!-- EXAM / STUDY SCREEN -->
+<div id="examScreen" style="display:none">
+  <div class="exam-header">
+    <div class="logo">AAU</div>
+    <div class="mode-label" id="modeLabelTop">Study Mode</div>
+    <div id="timerBox" class="timer-box" style="display:none">60:00</div>
+    <button class="btn btn-ghost" style="font-size:.78rem;padding:6px 14px" onclick="goHome()">⬅ Home</button>
+  </div>
+
+  <div class="type-tabs" id="typeTabs"></div>
+
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="q-info">
+    <div class="q-badge">Question <span id="qNum">1</span> of <span id="qTotal">1</span></div>
+    <div class="score-badge" id="scoreBadge" style="display:none">Score: 0</div>
+  </div>
+
+  <div class="q-body" id="qBody">
+    <!-- dynamic content -->
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-clear" id="clearBtn" onclick="clearAnswer()">🗑 Clear</button>
+    <div class="nav-btns">
+      <button class="btn btn-ghost" id="prevBtn" onclick="navigate(-1)">◀ Prev</button>
+      <button class="btn btn-primary" id="nextBtn" onclick="navigate(1)">Next ▶</button>
+    </div>
+    <button class="btn btn-danger" id="submitBtn" onclick="submitExam()">📝 Submit</button>
+  </div>
+
+  <div id="resultPanel" style="display:none" class="result-panel"></div>
+</div>
+
+<footer>© Developed By Laith Arabiat &nbsp;|&nbsp; Systems Analysis & Design – Ch3–6</footer>
 </div>
 
 <script>
-// ==================== SAME QUESTION BANK AS STUDY MODE (68 questions) ====================
-const RAW_QUESTIONS = [
-  // Chapter 1 existing
-  { text: "Which of the following best defines a system?", options: ["A collection of hardware devices", "A collection of elements that interact to achieve a goal", "A single software program", "A network of computers"], correctText: "A collection of elements that interact to achieve a goal" },
-  { text: "What are the four key properties of a system?", options: ["Input, output, process, feedback", "Elements, environment, interaction, goals", "Data, information, knowledge, wisdom", "Hardware, software, data, people"], correctText: "Elements, environment, interaction, goals" },
-  { text: "Raw facts such as numbers or text before processing are called:", options: ["Information", "Knowledge", "Data", "Wisdom"], correctText: "Data" },
-  { text: "Processed data that is meaningful and useful is called:", options: ["Data", "Information", "Wisdom", "Knowledge"], correctText: "Information" },
-  { text: "True or False: An Information Technology (IT) is the same as an Information System (IS).", options: ["True", "False"], correctText: "False" },
-  { text: "Which of the following is a characteristic of an Information System?", options: ["Effective processing", "Flexibility", "User satisfaction", "All of the above"], correctText: "All of the above" },
-  { text: "Top managers typically need information about:", options: ["Daily transactions", "Economic forecasts and strategic plans", "Employee schedules", "Inventory levels"], correctText: "Economic forecasts and strategic plans" },
-  { text: "Who oversees operational employees and carries out day-to-day functions?", options: ["Top managers", "Middle managers", "Supervisors and team leaders", "Operational employees"], correctText: "Supervisors and team leaders" },
-  { text: "Which IT department function involves data design, management, security, and backup?", options: ["Network administration", "Database administration", "Web support", "Quality assurance"], correctText: "Database administration" },
-  { text: "The most valuable skill of a systems analyst is:", options: ["Programming", "Ability to listen", "Hardware maintenance", "Financial analysis"], correctText: "Ability to listen" },
-  { text: "CASE tools are used for:", options: ["Computer-Aided Software Engineering", "Cost Analysis and Scheduling", "Communication and Security", "Data entry"], correctText: "Computer-Aided Software Engineering" },
-  { text: "Which phase of SDLC produces the system requirements document?", options: ["Systems Planning", "Systems Analysis", "Systems Design", "Systems Implementation"], correctText: "Systems Analysis" },
-  { text: "The SDLC phase where programs are written and tested is:", options: ["Systems Analysis", "Systems Design", "Systems Implementation", "Systems Support"], correctText: "Systems Implementation" },
-  { text: "List the five phases of SDLC in order (as a multiple choice):", options: ["Planning, Analysis, Design, Implementation, Support", "Analysis, Planning, Design, Support, Implementation", "Design, Planning, Analysis, Implementation, Support", "Planning, Design, Analysis, Support, Implementation"], correctText: "Planning, Analysis, Design, Implementation, Support" },
-  // Chapter 2 existing
-  { text: "The term 'business case' refers to:", options: ["A legal document", "The reasons or justification for a proposal", "A type of software", "A hardware specification"], correctText: "The reasons or justification for a proposal" },
-  { text: "SWOT analysis stands for:", options: ["Strengths, Weaknesses, Opportunities, Threats", "System, Workflow, Organization, Technology", "Schedule, Work, Objectives, Time", "Software, Hardware, Output, Input"], correctText: "Strengths, Weaknesses, Opportunities, Threats" },
-  { text: "Which of the following is an internal factor affecting IT projects?", options: ["Competitors", "Government regulations", "Strategic plan", "The economy"], correctText: "Strategic plan" },
-  { text: "A systems request is typically initiated by:", options: ["Only the IT department", "Only top management", "Any stakeholder with a business need", "External auditors"], correctText: "Any stakeholder with a business need" },
-  { text: "Which feasibility study asks: 'Does management support the project?'", options: ["Technical feasibility", "Economic feasibility", "Operational feasibility", "Schedule feasibility"], correctText: "Operational feasibility" },
-  { text: "Technical feasibility examines:", options: ["User acceptance", "Hardware, software, and network resources", "Cost-benefit analysis", "Project timeline"], correctText: "Hardware, software, and network resources" },
-  { text: "Economic feasibility primarily focuses on:", options: ["User satisfaction", "Costs and benefits", "Legal requirements", "System security"], correctText: "Costs and benefits" },
-  { text: "Schedule feasibility evaluates:", options: ["Whether the project can be completed in a reasonable time", "If users like the system", "If the technology is available", "If the budget is sufficient"], correctText: "Whether the project can be completed in a reasonable time" },
-  { text: "What is the first step in a preliminary investigation?", options: ["Define project scope", "Perform fact-finding", "Understand the problem or opportunity", "Present results to management"], correctText: "Understand the problem or opportunity" },
-  { text: "A fishbone diagram is used to:", options: ["Display project schedule", "Show causes of a problem", "Calculate critical path", "Design user interface"], correctText: "Show causes of a problem" },
-  { text: "Which fact-finding technique involves watching workers perform tasks?", options: ["Interview", "Document review", "Observation", "Survey"], correctText: "Observation" },
-  { text: "Pareto chart is used to:", options: ["Display causes of a problem in priority order", "Show correlation between variables", "Draw network diagrams", "Create Gantt charts"], correctText: "Display causes of a problem in priority order" },
-  { text: "True or False: A nondiscretionary project is one where management has no choice but to implement it.", options: ["True", "False"], correctText: "True" },
-  // Chapter 3 existing
-  { text: "The three legs of the project triangle are:", options: ["Quality, risk, scope", "Cost, scope, time", "People, process, technology", "Planning, analysis, design"], correctText: "Cost, scope, time" },
-  { text: "Which project management activity involves identifying tasks and estimating completion time?", options: ["Project scheduling", "Project planning", "Project monitoring", "Project reporting"], correctText: "Project planning" },
-  { text: "A Work Breakdown Structure (WBS) is used to:", options: ["Break a project into smaller tasks", "Calculate the budget", "Hire team members", "Write the final report"], correctText: "Break a project into smaller tasks" },
-  { text: "A Gantt chart displays:", options: ["Task dependencies using boxes and arrows", "Planned and actual progress on a timeline", "Critical path only", "Risk probability"], correctText: "Planned and actual progress on a timeline" },
-  { text: "What does PERT stand for?", options: ["Project Evaluation and Review Technique", "Program Evaluation and Review Technique", "Project Estimation and Reporting Tool", "Process Evaluation and Resource Tracking"], correctText: "Program Evaluation and Review Technique" },
-  { text: "A PERT/CPM chart is best suited for:", options: ["Simple projects with few tasks", "Complex projects with many task interdependencies", "Only financial projects", "Only software development"], correctText: "Complex projects with many task interdependencies" },
-  { text: "When a task cannot start until another task is completed, this is called:", options: ["Multiple successor task", "Dependent task", "Predecessor task", "Concurrent task"], correctText: "Dependent task" },
-  { text: "When a task requires two or more prior tasks to be completed before it can start, this is called:", options: ["Dependent task", "Multiple successor tasks", "Multiple predecessor tasks", "Critical task"], correctText: "Multiple predecessor tasks" },
-  { text: "The critical path is:", options: ["The shortest path in a network", "The series of tasks that, if delayed, will delay the entire project", "The most expensive tasks", "The tasks assigned to the project manager"], correctText: "The series of tasks that, if delayed, will delay the entire project" },
-  { text: "If a task on the critical path is delayed by 2 days, the project will be delayed by:", options: ["0 days", "1 day", "2 days", "Depends on other tasks"], correctText: "2 days" },
-  { text: "A structured walkthrough is a:", options: ["Formal presentation to executives", "Peer review of a team member's work", "Budget approval meeting", "Software testing technique"], correctText: "Peer review of a team member's work" },
-  { text: "Which software is commonly used for project management and holds dominant market share?", options: ["Excel", "Microsoft Project", "Visio", "Access"], correctText: "Microsoft Project" },
-  { text: "Risk management includes which steps?", options: ["Identify, analyze, respond, monitor", "Plan, execute, close", "Design, code, test", "Initiate, plan, control"], correctText: "Identify, analyze, respond, monitor" },
-  { text: "Given the following tasks: A (duration 2 days), B (duration 4 days, depends on A), C (duration 3 days, depends on B). What is the total project duration?", options: ["5 days", "6 days", "7 days", "9 days"], correctText: "9 days" },
-  { text: "In a PERT chart, which task pattern is shown by: 'When Task X is finished, start Tasks Y and Z at the same time'?", options: ["Dependent tasks", "Multiple successor tasks", "Multiple predecessor tasks", "Critical path"], correctText: "Multiple successor tasks" },
-  { text: "In a PERT chart, a box (node) typically contains:", options: ["Task name, ID, duration, start and finish", "Only task name", "Only duration", "Cost and resources"], correctText: "Task name, ID, duration, start and finish" },
-  { text: "True or False: In a Gantt chart, time is usually displayed on the horizontal axis.", options: ["True", "False"], correctText: "True" },
-  { text: "A milestone in project management represents:", options: ["A small task", "A significant achievement or completion of a major deliverable", "The total budget", "The project manager's signature"], correctText: "A significant achievement or completion of a major deliverable" },
-  { text: "Which view in Microsoft Project shows tasks as an overlay on a calendar?", options: ["Gantt chart", "Network diagram", "Calendar view", "Task usage"], correctText: "Calendar view" },
-  { text: "Qualitative risk analysis evaluates:", options: ["Impact in dollars", "Probability and degree of impact", "Only schedule delays", "Only technical issues"], correctText: "Probability and degree of impact" },
-  { text: "The project manager's most important role when problems occur is:", options: ["Blame the team", "Handle the situation resourcefully", "Ignore the problem", "Ask for more budget"], correctText: "Handle the situation resourcefully" },
-  { text: "A company wants to develop a new system. The project must be completed within 6 months due to a government deadline. Which feasibility factor is most constrained?", options: ["Operational", "Technical", "Economic", "Schedule"], correctText: "Schedule" },
-  { text: "Which of the following is an example of an intangible benefit?", options: ["Reduced operational costs", "Increased sales", "Improved customer satisfaction", "Lower hardware costs"], correctText: "Improved customer satisfaction" },
-  { text: "The primary deliverable of the systems analysis phase is:", options: ["System design specification", "System requirements document", "Working software", "Training manual"], correctText: "System requirements document" },
-  { text: "During which SDLC phase is the new system installed and made operational?", options: ["Systems Planning", "Systems Analysis", "Systems Design", "Systems Implementation"], correctText: "Systems Implementation" },
-  { text: "True or False: The project scope should be defined as vaguely as possible to allow flexibility.", options: ["True", "False"], correctText: "False" },
-  { text: "A constraint that limits the project because of a fixed budget is called:", options: ["Time constraint", "Cost constraint", "Scope constraint", "Technical constraint"], correctText: "Cost constraint" },
-  // New fill-in-blank, list, Gantt/PERT
-  { text: "Fill in the blank: A ______ is a specific recognizable reference point in a project that represents a significant achievement.", options: ["Milestone", "Task", "Deliverable", "Phase"], correctText: "Milestone" },
-  { text: "Fill in the blank: ______ feasibility examines whether the company has the necessary hardware, software, and network resources.", options: ["Operational", "Technical", "Economic", "Schedule"], correctText: "Technical" },
-  { text: "Fill in the blank: The ______ shows the planned and actual progress of a project over time.", options: ["PERT chart", "Gantt chart", "Network diagram", "Pareto chart"], correctText: "Gantt chart" },
-  { text: "Fill in the blank: In a PERT chart, a box that represents a task is called a ______.", options: ["Node", "Milestone", "Bar", "Event"], correctText: "Node" },
-  { text: "Which of the following correctly lists the four properties of a system?", options: ["Elements, environment, interaction, goals", "Input, process, output, feedback", "Hardware, software, data, people", "Planning, analysis, design, implementation"], correctText: "Elements, environment, interaction, goals" },
-  { text: "List the four types of feasibility studied in preliminary investigation:", options: ["Operational, technical, economic, schedule", "Cost, time, quality, scope", "Hardware, software, people, data", "Planning, analysis, design, support"], correctText: "Operational, technical, economic, schedule" },
-  { text: "Which of the following are the three legs of the project triangle?", options: ["Cost, scope, time", "Quality, risk, resources", "People, process, technology", "Budget, schedule, quality"], correctText: "Cost, scope, time" },
-  { text: "List the five phases of the Systems Development Life Cycle (SDLC) in correct order:", options: ["Planning, Analysis, Design, Implementation, Support", "Analysis, Design, Planning, Implementation, Support", "Design, Planning, Analysis, Support, Implementation", "Planning, Design, Analysis, Implementation, Support"], correctText: "Planning, Analysis, Design, Implementation, Support" },
-  { text: "Which of the following Gantt charts correctly represents the schedule for three tasks: Task A (duration 2 days), Task B (duration 3 days, depends on A), Task C (duration 1 day, depends on B)? (Assume project starts at day 1)", options: ["Chart 1: A: days 1-2, B: days 2-4, C: days 4-5", "Chart 2: A: days 1-2, B: days 3-5, C: days 6-7", "Chart 3: A: days 1-2, B: days 1-3, C: days 4-5", "Chart 4: A: days 1-2, B: days 2-5, C: days 5-6"], correctText: "Chart 2: A: days 1-2, B: days 3-5, C: days 6-7" },
-  { text: "In a PERT chart, if Task 3 cannot start until both Task 1 and Task 2 are completed, this pattern is called:", options: ["Dependent task", "Multiple successor tasks", "Multiple predecessor tasks", "Concurrent tasks"], correctText: "Multiple predecessor tasks" }
+// ═══════════════════════════════════════════════════════
+//  DATA – ALL QUESTIONS
+// ═══════════════════════════════════════════════════════
+
+const ALL_QUESTIONS = [
+
+/* ── CHAPTER 3 ── */
+
+// MCQ
+{ch:3,type:'mcq',q:"What does the Project Triangle consist of?",
+ opts:["Cost, Quality, Scope","Cost, Scope, Time","Time, Risk, Budget","Scope, Risk, Quality"],
+ ans:"Cost, Scope, Time",
+ explain:"The project triangle (also called the triple constraint) consists of Cost, Scope, and Time. Any change in one leg affects the other two."},
+
+{ch:3,type:'mcq',q:"Which of the following is NOT a responsibility of a project manager?",
+ opts:["Project Planning","Project Scheduling","Software Coding","Project Monitoring"],
+ ans:"Software Coding",
+ explain:"Project managers handle planning, scheduling, monitoring, and reporting — not technical coding."},
+
+{ch:3,type:'mcq',q:"A Gantt chart was developed by:",
+ opts:["Henry L. Gantt","Frederick Taylor","W. Edwards Deming","Eli Whitney"],
+ ans:"Henry L. Gantt",
+ explain:"Henry L. Gantt, a mechanical engineer and management consultant, developed the Gantt chart almost 100 years ago."},
+
+{ch:3,type:'mcq',q:"In a Gantt chart, time is typically displayed on which axis?",
+ opts:["Vertical axis","Horizontal axis","Diagonal axis","Z-axis"],
+ ans:"Horizontal axis",
+ explain:"In a Gantt chart, time is displayed on the horizontal axis and tasks are shown on the vertical axis."},
+
+{ch:3,type:'mcq',q:"PERT stands for:",
+ opts:["Project Evaluation and Review Technique","Program Evaluation Review Technique","Project Estimation and Risk Technique","Process Evaluation and Reporting Tool"],
+ ans:"Program Evaluation Review Technique",
+ explain:"PERT = Program Evaluation Review Technique, developed by the U.S. Navy to manage complex projects."},
+
+{ch:3,type:'mcq',q:"PERT/CPM is described as a ______ technique because it analyzes complex projects as a series of individual tasks.",
+ opts:["Top-down","Bottom-up","Middle-out","Waterfall"],
+ ans:"Bottom-up",
+ explain:"PERT/CPM is a bottom-up technique: it breaks down large, complex projects into individual tasks."},
+
+{ch:3,type:'mcq',q:"Which chart is better for showing complex task patterns and interdependencies?",
+ opts:["Gantt Chart","Bar Chart","PERT Chart","Timeline Chart"],
+ ans:"PERT Chart",
+ explain:"PERT charts (network diagrams) are ideal for complex projects with many interdependencies and for identifying the critical path."},
+
+{ch:3,type:'mcq',q:"A milestone in a WBS is:",
+ opts:["A task that takes more than 5 days","A specific recognizable reference point representing significant achievement","A resource allocation tool","A Gantt bar"],
+ ans:"A specific recognizable reference point representing significant achievement",
+ explain:"Milestones are events/reference points marking significant achievements, major deliverable completions, or end of a phase — essential for progress monitoring."},
+
+{ch:3,type:'mcq',q:"When several tasks can all start at the same time after a single preceding task, they are called:",
+ opts:["Dependent tasks","Multiple predecessor tasks","Concurrent tasks / Multiple successor tasks","Critical path tasks"],
+ ans:"Concurrent tasks / Multiple successor tasks",
+ explain:"Multiple successor tasks (concurrent tasks) can all start simultaneously once a single predecessor task finishes."},
+
+{ch:3,type:'mcq',q:"A task that requires two or more prior tasks to be completed before it can start is called a:",
+ opts:["Concurrent task","Multiple predecessor task","Dependent task","Milestone"],
+ ans:"Multiple predecessor task",
+ explain:"A multiple predecessor task requires two or more previous tasks to ALL be completed before it can begin."},
+
+{ch:3,type:'mcq',q:"In a task box, what does 'Task Duration' represent?",
+ opts:["The date the task starts","The amount of time it will take to complete the task","The task's priority level","The cost of the task"],
+ ans:"The amount of time it will take to complete the task",
+ explain:"Task Duration is the amount of time required to complete a task — it can be measured in hours, days, or weeks."},
+
+{ch:3,type:'mcq',q:"The phrase 'Do Task 1, then do Task 2' describes which type of task pattern?",
+ opts:["Multiple successor tasks","Multiple predecessor tasks","Dependent tasks","Concurrent tasks"],
+ ans:"Dependent tasks",
+ explain:"'Then' signals a sequence — Task 2 depends on completion of Task 1, making them dependent (sequential) tasks."},
+
+{ch:3,type:'mcq',q:"Which of the following best describes the critical path in a project?",
+ opts:["The shortest sequence of tasks","The sequence of tasks that determines the minimum project duration","The most expensive set of tasks","The path with the most milestones"],
+ ans:"The sequence of tasks that determines the minimum project duration",
+ explain:"The critical path is the longest sequence of dependent tasks, which determines the earliest possible project completion date."},
+
+{ch:3,type:'mcq',q:"Project ______ involves creating regular progress reports for management and the project team.",
+ opts:["Planning","Scheduling","Monitoring","Reporting"],
+ ans:"Reporting",
+ explain:"Project reporting = creating regular progress reports for management, users, and the project team."},
+
+{ch:3,type:'mcq',q:"For a start time of a multiple predecessor task, you should use:",
+ opts:["The earliest finish time of predecessor tasks","The latest (largest) finish time of any predecessor task","The average finish time","The total finish time"],
+ ans:"The latest (largest) finish time of any predecessor task",
+ explain:"The successor task cannot start until ALL predecessor tasks finish — so its start = the latest finish time among predecessors."},
+
+// FILL BLANK – Ch3
+{ch:3,type:'fill',q:"A ______ is a specific recognizable reference point in the project that marks a significant achievement or the end of a phase.",
+ ans:"Milestone",explain:"Milestones mark significant achievements and are essential components for progress monitoring in a WBS."},
+
+{ch:3,type:'fill',q:"The three legs of the Project Triangle are cost, time, and ______.",
+ ans:"Scope",explain:"Cost, Scope, and Time form the project triangle. Any change in one affects the other two."},
+
+{ch:3,type:'fill',q:"A ______ chart displays tasks on the vertical axis and time on the horizontal axis, offering a valuable snapshot view of the project.",
+ ans:"Gantt",explain:"Gantt charts are bar charts with tasks on the Y-axis and time on the X-axis — ideal for simple to moderately complex projects."},
+
+{ch:3,type:'fill',q:"PERT was developed by the U.S. ______ to manage complex projects.",
+ ans:"Navy",explain:"PERT (Program Evaluation Review Technique) was developed by the U.S. Navy for managing complex projects."},
+
+{ch:3,type:'fill',q:"Tasks that must be completed one after another are called ______ tasks.",
+ ans:"Dependent",explain:"Dependent tasks must be completed sequentially — one depends on the other to finish first."},
+
+{ch:3,type:'fill',q:"A WBS must clearly identify each task and include an estimated ______.",
+ ans:"Duration",explain:"Each task in a WBS should have a clearly stated duration (hours, days, or weeks) for proper scheduling."},
+
+// ENUMERATE – Ch3
+{ch:3,type:'enum',q:"List the FOUR main activities of a project manager:",
+ items:["Project Planning – identify all tasks and estimate completion time/cost","Project Scheduling – create a timetable, assign tasks to team members","Project Monitoring – guide, supervise, coordinate workload and evaluate results","Project Reporting – create regular progress reports for management, users, and team"],
+ explain:"The four PM activities are: Planning, Scheduling, Monitoring, and Reporting."},
+
+{ch:3,type:'enum',q:"List the THREE steps of project planning and scheduling in order:",
+ items:["Step 1: Create a Work Breakdown Structure (WBS)","Step 2: Identify Task Patterns","Step 3: Calculate the project's Critical Path"],
+ explain:"WBS → Task Patterns → Critical Path is the three-step process for planning and scheduling."},
+
+{ch:3,type:'enum',q:"List the THREE main types of task patterns in a WBS:",
+ items:["Dependent Tasks – tasks performed one after another sequentially","Multiple Successor Tasks – several tasks that can start simultaneously after one predecessor","Multiple Predecessor Tasks – a task that requires two or more prior tasks to be completed before it starts"],
+ explain:"The three task patterns are: Dependent, Multiple Successor (concurrent), and Multiple Predecessor."},
+
+{ch:3,type:'enum',q:"What information does each section of a Task Box contain? List all FIVE elements:",
+ items:["Task Name – brief and descriptive","Task ID – unique identification number or code","Task Duration – time required to complete the task","Start Day/Date – when the task is scheduled to begin","Finish Day/Date – when the task is scheduled to be completed"],
+ explain:"A task box contains: Task Name, Task ID, Task Duration, Start Date, and Finish Date."},
+
+// MATCHING – Ch3
+{ch:3,type:'match',q:"Match each project management term with its correct description:",
+ pairs:[
+   ["Work Breakdown Structure (WBS)","Breaking a project into a series of smaller tasks"],
+   ["Gantt Chart","A bar chart showing planned progress with time on the horizontal axis"],
+   ["PERT Chart","A network diagram using nodes to represent tasks and show interdependencies"],
+   ["Milestone","A reference point marking significant achievement or end of a project phase"],
+   ["Critical Path","The sequence of tasks that determines the minimum project duration"],
+   ["Predecessor Task","A task that must be completed before another task can start"]
+ ],
+ explain:"These are core Ch3 definitions: WBS, Gantt, PERT, Milestone, Critical Path, Predecessor."},
+
+// GANTT – Ch3
+{ch:3,type:'gantt',
+ q:"Study the Gantt chart below showing a 5-task software project. Answer the questions that follow.\n\nTask 1 (Requirement Gathering): Days 1–4\nTask 2 (System Design): Days 5–9\nTask 3 (UI Prototyping): Days 5–7 (runs concurrent with Task 2)\nTask 4 (Development): Days 10–18\nTask 5 (Testing): Days 19–22",
+ ganttData:{
+   headers:["Task","Description","Duration","Days 1-4","Days 5-9","Days 10-18","Days 19-22"],
+   rows:[
+     ["1","Requirement Gathering","4 days","████","","",""],
+     ["2","System Design","5 days","","████","",""],
+     ["3","UI Prototyping","3 days","","███","",""],
+     ["4","Development","9 days","","","████████",""],
+     ["5","Testing","4 days","","","","████"],
+   ]
+ },
+ subQuestions:[
+   {sq:"Which tasks are concurrent (run at the same time)?",
+    opts:["Task 1 and Task 2","Task 2 and Task 3","Task 4 and Task 5","Task 1 and Task 3"],
+    ans:"Task 2 and Task 3",
+    explain:"Tasks 2 and 3 both run during Days 5–9, making them concurrent (multiple successor tasks)."},
+   {sq:"What is the total project duration?",
+    opts:["18 days","20 days","22 days","24 days"],
+    ans:"22 days",
+    explain:"The last task (Testing) ends on Day 22, so total project duration = 22 days."},
+   {sq:"Task 4 (Development) is an example of which type of task pattern? (It can only start after BOTH Tasks 2 and 3 finish)",
+    opts:["Dependent task","Multiple successor task","Multiple predecessor task","Milestone"],
+    ans:"Multiple predecessor task",
+    explain:"Task 4 requires both Task 2 AND Task 3 to finish first — that's a multiple predecessor pattern."},
+ ]
+},
+
+/* ── CHAPTER 4 ── */
+
+// MCQ
+{ch:4,type:'mcq',q:"What is the overall objective of the Systems Analysis Phase?",
+ opts:["Build the physical system","Design the database schema","Understand the project with more detail and ensure it meets business and user requirements","Write the final project report"],
+ ans:"Understand the project with more detail and ensure it meets business and user requirements",
+ explain:"The analysis phase objective is to understand the proposed project in detail, ensuring it supports business requirements and meets user needs."},
+
+{ch:4,type:'mcq',q:"Which of the following is the deliverable (end product) of the Systems Analysis Phase?",
+ opts:["Source code","System design specification","Systems requirements document","User manual"],
+ ans:"Systems requirements document",
+ explain:"The deliverable of the systems analysis phase is the Systems Requirements Document — an overall understanding and model of the new system."},
+
+{ch:4,type:'mcq',q:"JAD stands for:",
+ opts:["Joint Analysis and Design","Joint Application Development","Java Application Deployment","Joint Agile Development"],
+ ans:"Joint Application Development",
+ explain:"JAD = Joint Application Development, a user-oriented technique that brings users into the development process as active participants."},
+
+{ch:4,type:'mcq',q:"Which team-based technique actually produces a functioning information system (not just a requirements model)?",
+ opts:["JAD","Agile","RAD","PERT"],
+ ans:"RAD",
+ explain:"JAD produces a requirements model; RAD produces an actual functioning information system. This is a key distinction."},
+
+{ch:4,type:'mcq',q:"RAD stands for:",
+ opts:["Rapid Application Development","Requirements and Design","Refined Analysis Document","Real-time Application Deployment"],
+ ans:"Rapid Application Development",
+ explain:"RAD = Rapid Application Development — a complete methodology with a four-phase life cycle paralleling the traditional SDLC."},
+
+{ch:4,type:'mcq',q:"Which phase of RAD involves converting data and changing over to the new system?",
+ opts:["Requirements Planning","User Design","Construction","Cutover"],
+ ans:"Cutover",
+ explain:"The Cutover phase includes data conversion, testing, changeover to the new system, and user training."},
+
+{ch:4,type:'mcq',q:"Agile methods develop a system by:",
+ opts:["Writing all code before testing","Building prototypes incrementally and constantly adjusting to user requirements","Delivering the entire system at once","Using only formal documentation"],
+ ans:"Building prototypes incrementally and constantly adjusting to user requirements",
+ explain:"Agile develops systems incrementally, building a series of prototypes, emphasizing continuous feedback and user interaction."},
+
+{ch:4,type:'mcq',q:"Which is a DISADVANTAGE of JAD?",
+ opts:["Users feel ownership of the system","More accurate statement of requirements","More expensive than traditional methods","Allows key users to participate effectively"],
+ ans:"More expensive than traditional methods",
+ explain:"JAD is more expensive than traditional methods and can be cumbersome if the group is too large — these are its main disadvantages."},
+
+{ch:4,type:'mcq',q:"System requirements fall into five general categories. Which of the following is NOT one of them?",
+ opts:["Outputs","Inputs","Processes","Aesthetics"],
+ ans:"Aesthetics",
+ explain:"The five system requirement categories are: Outputs, Inputs, Processes, Performance, and Controls."},
+
+{ch:4,type:'mcq',q:"'The system must support 25 users online simultaneously' is an example of which type of system requirement?",
+ opts:["Output","Input","Process","Performance"],
+ ans:"Performance",
+ explain:"Performance requirements define system capacity, response time, availability — e.g., supporting 25 simultaneous users."},
+
+{ch:4,type:'mcq',q:"'The system must provide logon security at the application level' is an example of which system requirement?",
+ opts:["Output","Control","Process","Input"],
+ ans:"Control",
+ explain:"Control requirements address security, access restrictions, error logs, and approval workflows."},
+
+{ch:4,type:'mcq',q:"Which team-based technique emphasizes continuous feedback and building a series of prototypes, often avoiding formal tools?",
+ opts:["JAD","RAD","Agile","Waterfall"],
+ ans:"Agile",
+ explain:"Agile emphasizes continuous feedback, incremental development, and often replaces formal tools with simpler aids (whiteboards, sticky notes)."},
+
+{ch:4,type:'mcq',q:"RAD reduces cost and development time by:",
+ opts:["Excluding users from the process","Automating all testing","Involving users in every phase of development","Using only one developer"],
+ ans:"Involving users in every phase of development",
+ explain:"RAD cuts development time and expenses by involving users in every single phase, allowing quick modifications as design evolves."},
+
+{ch:4,type:'mcq',q:"What type of skill allows an analyst to work effectively with people at all organizational levels?",
+ opts:["Technical skills","Analytical skills","Interpersonal skills","Financial skills"],
+ ans:"Interpersonal skills",
+ explain:"Interpersonal skills are valuable for working with people at all levels, balancing conflicting user needs, and communicating effectively."},
+
+{ch:4,type:'mcq',q:"In Agile, the MAIN difference from RAD is that Agile:",
+ opts:["Builds one complete system","Focuses on breaking development into smaller incremental parts (features)","Uses a fixed four-phase lifecycle","Avoids user involvement"],
+ ans:"Focuses on breaking development into smaller incremental parts (features)",
+ explain:"Agile breaks the solution into features developed and delivered incrementally. RAD focuses on building a working model of the full app as quickly as possible."},
+
+// FILL BLANK – Ch4
+{ch:4,type:'fill',q:"______ brings users into the development process as active participants through group input and interaction.",
+ ans:"JAD",explain:"JAD (Joint Application Development) is a user-oriented fact-finding technique that makes users active participants."},
+
+{ch:4,type:'fill',q:"RAD provides a fast-track approach that includes four phases: requirements planning, user design, construction, and ______.",
+ ans:"Cutover",explain:"The four RAD phases are: Requirements Planning → User Design → Construction → Cutover."},
+
+{ch:4,type:'fill',q:"A ______ is a characteristic or feature that must be included in an information system to satisfy business requirements and meet user needs.",
+ ans:"System Requirement",explain:"A system requirement is any characteristic or feature necessary for the system to satisfy business and user needs."},
+
+{ch:4,type:'fill',q:"______ methods attempt to develop a system incrementally by building a series of prototypes and constantly adjusting them to user requirements.",
+ ans:"Agile",explain:"Agile methods develop systems incrementally, building and refining prototypes based on continuous user feedback."},
+
+{ch:4,type:'fill',q:"The end product of the systems analysis phase is called the systems ______ document.",
+ ans:"Requirements",explain:"The Systems Requirements Document is the deliverable/end product of the systems analysis phase."},
+
+{ch:4,type:'fill',q:"In RAD, the ______ phase focuses on program and application development tasks, where users can suggest changes as screens or reports are developed.",
+ ans:"Construction",explain:"The Construction phase in RAD focuses on actual program/application development, with ongoing user feedback."},
+
+// ENUMERATE – Ch4
+{ch:4,type:'enum',q:"List the THREE activities of the Systems Analysis Phase:",
+ items:["Requirements Modeling – fact-finding to describe the current system and identify requirements","Data and Process Modeling – graphically represent system data and processes","Object Modeling – create objects representing people, things, transactions, and events"],
+ explain:"The three analysis phase activities are: Requirements Modeling, Data & Process Modeling, and Object Modeling."},
+
+{ch:4,type:'enum',q:"List the FOUR phases of the RAD model in order:",
+ items:["Requirements Planning – team agrees on business needs, project scope, constraints, and system requirements","User Design – users interact with analysts to develop models and prototypes","Construction – focuses on program and application development","Cutover – includes data conversion, testing, changeover, and user training"],
+ explain:"RAD phases: Requirements Planning → User Design → Construction → Cutover."},
+
+{ch:4,type:'enum',q:"List the FIVE categories of system requirements:",
+ items:["Outputs – what the system must produce","Inputs – what data the system must accept","Processes – what the system must compute or perform","Performance – speed, capacity, and availability requirements","Controls – security, access, and error handling"],
+ explain:"The five system requirement categories are: Outputs, Inputs, Processes, Performance, and Controls."},
+
+{ch:4,type:'enum',q:"List the THREE advantages of JAD:",
+ items:["Allows key users to participate effectively","Users more likely to feel a sense of ownership","Produces a more accurate statement of system requirements"],
+ explain:"JAD advantages: user participation, sense of ownership, and more accurate requirements."},
+
+// MATCHING – Ch4
+{ch:4,type:'match',q:"Match each systems analysis technique with its key characteristic:",
+ pairs:[
+   ["JAD","User-oriented fact-finding technique; produces a requirements model"],
+   ["RAD","Produces a functioning information system using a four-phase lifecycle"],
+   ["Agile","Develops system incrementally; replaces formal tools with whiteboards and sticky notes"],
+   ["Requirements Planning","RAD phase where team agrees on business needs, scope, and constraints"],
+   ["Cutover","RAD phase involving data conversion, testing, and user training"],
+   ["System Requirements Document","The deliverable/end product of the entire systems analysis phase"]
+ ],
+ explain:"Key match for Ch4: JAD→requirements model, RAD→working system, Agile→incremental, plus RAD phase names."},
+
+/* ── CHAPTER 5 ── */
+
+// MCQ
+{ch:5,type:'mcq',q:"A Data Flow Diagram (DFD) shows:",
+ opts:["How data is stored in databases","How data moves through an information system","The hardware configuration of a system","The project schedule"],
+ ans:"How data is stored in databases",
+ explain:"Wait — Actually a DFD shows how data MOVES through an information system, not how it is stored. The correct answer is below.",
+ // self-correct
+ opts:["How data is stored in databases","How data moves through an information system","The hardware configuration of a system","The project schedule"],
+ ans:"How data moves through an information system",
+ explain:"A DFD (Data Flow Diagram) shows how data moves through an information system and uses symbols to show how the system transforms input/output data into useful information."},
+
+{ch:5,type:'mcq',q:"Which symbol in a DFD represents a process?",
+ opts:["Rectangle / Square","Circle or rounded rectangle","Open-ended rectangle (two parallel lines)","Arrow"],
+ ans:"Circle or rounded rectangle",
+ explain:"In Gane & Sarson, a process is shown as a rounded rectangle (soft box); in Yourdon, it's a circle. Processes transform data (verb names)."},
+
+{ch:5,type:'mcq',q:"A process in a DFD that has no input is called:",
+ opts:["A black hole","A gray hole","A spontaneous generation","A terminator"],
+ ans:"A spontaneous generation",
+ explain:"Spontaneous generation = a process with no input (it produces output from nothing). Black hole = no output. Gray hole = input cannot logically produce the stated output."},
+
+{ch:5,type:'mcq',q:"A process in a DFD that has no output is called:",
+ opts:["Spontaneous generation","Black hole","Gray hole","External entity"],
+ ans:"Black hole",
+ explain:"A black hole process consumes input but produces no output — like data going into a void."},
+
+{ch:5,type:'mcq',q:"In a DFD, external entities are also called terminators because:",
+ opts:["They terminate the program","They are data origins or final destinations","They delete data","They end the process"],
+ ans:"They are data origins or final destinations",
+ explain:"External entities (terminators) show how the system interfaces with the outside world — they are either data origins or final destinations."},
+
+{ch:5,type:'mcq',q:"A context diagram is also called:",
+ opts:["Diagram 1","Diagram 0 / Level-0 DFD","The functional primitive","The parent diagram"],
+ ans:"Diagram 0 / Level-0 DFD",
+ explain:"The context diagram (Diagram 0) shows the entire system as a single process, with all external entities around it."},
+
+{ch:5,type:'mcq',q:"Which of the following is an INCORRECT use of DFD data store symbols?",
+ opts:["A data store connected to a process with a data flow","A data store with an incoming and outgoing flow","Two data stores connected directly by a data flow without an intervening process","A process reading from a data store"],
+ ans:"Two data stores connected directly by a data flow without an intervening process",
+ explain:"Two data stores CANNOT be connected by a data flow without an intervening process — that is an invalid DFD construct."},
+
+{ch:5,type:'mcq',q:"'Exploding' or 'decomposing' a process in a DFD means:",
+ opts:["Deleting the process","Breaking it down into a more detailed lower-level DFD","Combining two processes","Adding more external entities"],
+ ans:"Breaking it down into a more detailed lower-level DFD",
+ explain:"Decomposing/exploding creates a child diagram (more detailed) from a parent process, enabling you to show lower-level logic."},
+
+{ch:5,type:'mcq',q:"A process that is not broken down further into sub-processes is called a:",
+ opts:["Context diagram","Parent diagram","Functional primitive","Child diagram"],
+ ans:"Functional primitive",
+ explain:"A functional primitive is the lowest-level process in a DFD hierarchy — it cannot be decomposed further and is documented with a process description."},
+
+{ch:5,type:'mcq',q:"Process description tools are used to:",
+ opts:["Draw the database schema","Document the details of primitive processes and represent business logic inside them","Plan project schedules","Create user interface designs"],
+ ans:"Document the details of primitive processes and represent business logic inside them",
+ explain:"Process description tools (Structured English, decision tables, decision trees) document primitive process logic, reduce ambiguity, and validate design."},
+
+{ch:5,type:'mcq',q:"Which of the following is NOT a process description tool?",
+ opts:["Structured English","Decision Table","Decision Tree","Gantt Chart"],
+ ans:"Gantt Chart",
+ explain:"Gantt Charts are project management tools, not process description tools. The three process description tools are: Structured English, Decision Tables, and Decision Trees."},
+
+{ch:5,type:'mcq',q:"The three control structures used in modular design are:",
+ opts:["Input, Process, Output","Sequence, Selection, Iteration","Planning, Designing, Testing","Read, Write, Execute"],
+ ans:"Sequence, Selection, Iteration",
+ explain:"Modular design is based on three control structures: Sequence (do steps in order), Selection (IF/ELSE decisions), and Iteration (loops/repetition). Each must have a single entry and exit point."},
+
+{ch:5,type:'mcq',q:"In a decision table, the number of rules ______ each time you add a condition.",
+ opts:["Halves","Doubles","Triples","Stays the same"],
+ ans:"Doubles",
+ explain:"Each new condition doubles the number of possible rules in a decision table (2^n rules for n conditions)."},
+
+{ch:5,type:'mcq',q:"A logical model in systems analysis shows:",
+ opts:["The physical hardware required","What the system must do regardless of physical implementation","The cost of the system","The organizational chart"],
+ ans:"What the system must do regardless of physical implementation",
+ explain:"A logical model shows WHAT the system must do — independent of how it will physically be implemented. DFDs create logical models."},
+
+{ch:5,type:'mcq',q:"Which DFD symbol represents data items flowing between processes, data stores, and external entities?",
+ opts:["Rectangle","Rounded rectangle / circle","Open-ended rectangle","Arrow (line with arrowhead)"],
+ ans:"Arrow (line with arrowhead)",
+ explain:"Data flows are represented by arrows (lines with arrowheads). All flow lines must be labeled in a DFD."},
+
+// FILL BLANK – Ch5
+{ch:5,type:'fill',q:"A ______ uses various symbols to show how the system transforms input and output data into useful information.",
+ ans:"Data Flow Diagram",explain:"A DFD (Data Flow Diagram) graphically shows how data moves and is transformed through an information system."},
+
+{ch:5,type:'fill',q:"A process in a DFD must have at least one ______ and at least one ______.",
+ ans:"Input and Output",explain:"Every DFD process must transform data — it needs at least one input (to act on) and one output (to produce)."},
+
+{ch:5,type:'fill',q:"The three typical process description tools are Structured English, Decision Tables, and ______.",
+ ans:"Decision Trees",explain:"The three process description tools are: Structured English, Decision Tables, and Decision Trees."},
+
+{ch:5,type:'fill',q:"A ______ diagram shows the entire system as a single process with all external entities — it must fit on one page.",
+ ans:"Context",explain:"The Context Diagram (Diagram 0) shows the whole system as one process with all external entities around it — fits on one page."},
+
+{ch:5,type:'fill',q:"In modular design, each control structure must have a single ______ and ______ point.",
+ ans:"Entry and Exit",explain:"Each of the three control structures (Sequence, Selection, Iteration) must have exactly one entry point and one exit point."},
+
+{ch:5,type:'fill',q:"A ______ process (in DFD) produces output without any input — this is an incorrect DFD construct.",
+ ans:"Spontaneous Generation",explain:"Spontaneous generation is when a process has no input, which is logically impossible — all processes must act on input."},
+
+{ch:5,type:'fill',q:"In a DFD, an open-ended rectangle (two parallel lines) represents a ______.",
+ ans:"Data Store",explain:"The data store symbol (two parallel horizontal lines / open-ended rectangle) represents stored data in a DFD."},
+
+// ENUMERATE – Ch5
+{ch:5,type:'enum',q:"List the FOUR basic DFD symbols and what each represents:",
+ items:["Process – shown as a circle (Yourdon) or rounded rectangle (Gane & Sarson); represents business logic that transforms data","Data Flow – shown as an arrow (line with arrowhead); represents data items moving between elements","Data Store – shown as an open-ended rectangle (two parallel lines); represents stored data","External Entity (Terminator) – shown as a rectangle/square; represents outside entities that provide or receive data"],
+ explain:"The four DFD symbols: Process, Data Flow, Data Store, and External Entity (Terminator)."},
+
+{ch:5,type:'enum',q:"List the THREE steps to create a set of DFDs:",
+ items:["Step 1: Draw a Context Diagram (Diagram 0) – the entire system as a single process, on one page","Step 2: Draw Diagram 1 – explode/decompose Diagram 0 to show individual processes","Step 3: Draw Lower-Level Diagrams – further decompose individual processes as needed"],
+ explain:"DFD creation: Context Diagram → Diagram 1 → Lower-Level Diagrams (decomposition)."},
+
+{ch:5,type:'enum',q:"List the THREE control structures used in Modular Design / Structured English:",
+ items:["Sequence – steps performed in order, one after another","Selection – IF/THEN/ELSE conditional branching","Iteration (Looping) – DO WHILE or REPEAT UNTIL repeating steps"],
+ explain:"Modular design control structures: Sequence, Selection, and Iteration. Each must have a single entry and exit point."},
+
+{ch:5,type:'enum',q:"List the THREE incorrect DFD process patterns and define each:",
+ items:["Spontaneous Generation – a process with no input (produces output from nothing)","Black Hole – a process with no output (consumes input but produces nothing)","Gray Hole – a process where the input cannot logically produce the stated output"],
+ explain:"Invalid DFD process patterns: Spontaneous Generation (no input), Black Hole (no output), Gray Hole (illogical input-to-output)."},
+
+// MATCHING – Ch5
+{ch:5,type:'match',q:"Match each DFD term with its correct description:",
+ pairs:[
+   ["Context Diagram","Shows the entire system as a single process; must fit on one page"],
+   ["Functional Primitive","A lowest-level process that cannot be decomposed further"],
+   ["Black Hole","A DFD process that has no output"],
+   ["Spontaneous Generation","A DFD process that has no input"],
+   ["External Entity","Represents outside people or organizations that provide or receive data"],
+   ["Data Store","Represents data that the system stores, shown as two parallel lines"]
+ ],
+ explain:"Key DFD matching terms: Context Diagram, Functional Primitive, Black Hole, Spontaneous Generation, External Entity, Data Store."},
+
+// PROCESS DESCRIPTION TOOLS – Ch5
+{ch:5,type:'pdt',
+ q:"Process Description Tools Practice",
+ scenario:"A company follows the following sales promotion policy:\n• Preferred customers who order more than $1,000 are entitled to a 5% discount, and an additional 5% if they used our charge card.\n• Preferred customers who order $1,000 or less receive a $25 bonus coupon.\n• All other (non-preferred) customers receive a $5 bonus coupon.",
+ tasks:[
+   {label:"Structured English",
+    solution:`IF customer is Preferred Customer THEN
+    IF order amount > $1,000 THEN
+        Apply 5% discount
+        IF customer used charge card THEN
+            Apply additional 5% discount
+        ELSE
+            No additional action
+        ENDIF
+    ELSE
+        Award $25 bonus coupon
+    ENDIF
+ELSE
+    Award $5 bonus coupon
+ENDIF`},
+   {label:"Decision Table",
+    solution:`Conditions:                 R1    R2    R3    R4
+─────────────────────────────────────────────────
+Preferred Customer?          Y     Y     Y     N
+Order > $1,000?              Y     Y     N     -
+Used Charge Card?            Y     N     -     -
+─────────────────────────────────────────────────
+Actions:
+Apply 5% discount            X     X
+Apply additional 5%          X
+Award $25 bonus coupon                   X
+Award $5 bonus coupon                          X
+─────────────────────────────────────────────────
+Note: Y=Yes, N=No, -=Not Applicable, X=Action taken`},
+   {label:"Decision Tree",
+    solution:`Preferred Customer?
+├── YES → Order > $1,000?
+│         ├── YES → Apply 5% discount
+│         │         └── Used Charge Card?
+│         │               ├── YES → Apply additional 5%
+│         │               └── NO  → No additional action
+│         └── NO  → Award $25 bonus coupon
+└── NO  → Award $5 bonus coupon`}
+ ],
+ explain:"All three tools describe the same logic: Structured English uses IF/THEN/ELSE, Decision Table shows all condition combinations in a grid, Decision Tree shows branching graphically."},
+
+// GANTT – Ch5 (linked to DFD project context)
+{ch:5,type:'gantt',
+ q:"A DFD project has the following tasks. Study the information and answer the questions:\n\nTask 1 (Fact Finding): 3 days, starts Day 1\nTask 2 (Draw Context Diagram): 2 days, can only start after Task 1\nTask 3 (Draw Diagram 1): 3 days, can only start after Task 2\nTask 4 (Draw Lower-Level DFDs): 4 days, can only start after Task 3\nTask 5 (Write Process Descriptions): 3 days, can start after Task 3 (concurrent with Task 4)",
+ ganttData:{
+   headers:["Task","Description","Duration","Days 1-3","Days 4-5","Days 6-8","Days 9-12"],
+   rows:[
+     ["1","Fact Finding","3 days","███","","",""],
+     ["2","Draw Context Diagram","2 days","","██","",""],
+     ["3","Draw Diagram 1","3 days","","","███",""],
+     ["4","Draw Lower-Level DFDs","4 days","","","","████"],
+     ["5","Write Process Descriptions","3 days","","","","███"],
+   ]
+ },
+ subQuestions:[
+   {sq:"What is the predecessor of Task 2 (Draw Context Diagram)?",
+    opts:["Task 3","Task 1","Task 4","No predecessor"],
+    ans:"Task 1",
+    explain:"Task 2 can only start after Task 1 (Fact Finding) is complete — Task 1 is its predecessor."},
+   {sq:"Tasks 4 and 5 can run concurrently. What type of task pattern does this represent?",
+    opts:["Dependent tasks","Multiple predecessor tasks","Multiple successor tasks","Milestone"],
+    ans:"Multiple successor tasks",
+    explain:"Tasks 4 and 5 both start after Task 3 finishes — this is a multiple successor (concurrent) task pattern."},
+   {sq:"What is the total project duration if Tasks 4 and 5 run concurrently?",
+    opts:["12 days","15 days","18 days","9 days"],
+    ans:"12 days",
+    explain:"Day 1–3 (T1) + Day 4–5 (T2) + Day 6–8 (T3) + Day 9–12 (T4 and T5 concurrent) = 12 days total."},
+ ]
+},
+
+/* ── CHAPTER 6 ── */
+
+// MCQ
+{ch:6,type:'mcq',q:"The goal of systems design is to build a system that is:",
+ opts:["Fast, cheap, and small","Effective, reliable, and maintainable","Beautiful, complex, and feature-rich","Open-source and scalable"],
+ ans:"Effective, reliable, and maintainable",
+ explain:"The three design goals are: Effective (supports business requirements), Reliable (handles errors/failures), and Maintainable (flexible and easily modified)."},
+
+{ch:6,type:'mcq',q:"A user interface (UI) consists of:",
+ opts:["Only the screen menus","All hardware, software, screens, menus, functions, output, and features that affect user-computer communication","Just the keyboard and mouse","Only software components"],
+ ans:"All hardware, software, screens, menus, functions, output, and features that affect user-computer communication",
+ explain:"A UI describes how users interact with a computer system — it includes ALL hardware, software, screens, menus, functions, output, and features affecting communication."},
+
+{ch:6,type:'mcq',q:"Systems Design is the ______ phase of the SDLC.",
+ opts:["First","Second","Third","Fourth"],
+ ans:"Third",
+ explain:"Systems Design is the third of five phases in the Systems Development Life Cycle (SDLC)."},
+
+{ch:6,type:'mcq',q:"The deliverable of the Systems Design phase is:",
+ opts:["Systems requirements document","System design specification","Source code","User manual"],
+ ans:"System design specification",
+ explain:"The deliverable of the Systems Design phase is the System Design Specification."},
+
+{ch:6,type:'mcq',q:"According to UI Rule 2 (Enhance User Productivity), which of the following is recommended?",
+ opts:["Use complex jargon for accuracy","Provide shortcuts for experienced users to avoid multiple menu levels","Hide all commands until requested","Make all fields mandatory"],
+ ans:"Provide shortcuts for experienced users to avoid multiple menu levels",
+ explain:"Rule 2.3 states: Provide shortcuts for experienced users so they can avoid multiple menu levels — this enhances productivity."},
+
+{ch:6,type:'mcq',q:"UI Rule 3 'Provide Users with Help and Feedback' includes:",
+ opts:["Using complex error messages","Requiring user confirmation before data deletion","Hiding the help feature","Never displaying progress messages"],
+ ans:"Requiring user confirmation before data deletion",
+ explain:"Rule 3.4: Require user confirmation before data deletion (e.g., 'Are you sure?') — this prevents accidental data loss."},
+
+{ch:6,type:'mcq',q:"A 'range check' validation rule is used to:",
+ opts:["Ensure a mandatory field is not empty","Verify the data type of a field","Verify that a data item falls between a specified minimum and maximum value","Check two fields for consistency"],
+ ans:"Verify that a data item falls between a specified minimum and maximum value",
+ explain:"A range check (Rule 7.3) verifies that data items fall between a specified minimum and maximum value."},
+
+{ch:6,type:'mcq',q:"An 'existence check' validation rule applies to:",
+ opts:["Optional data items","Mandatory data items","Numeric fields only","Date fields only"],
+ ans:"Mandatory data items",
+ explain:"An existence check (Rule 7.1) ensures that a mandatory data item has been entered — it cannot be left blank."},
+
+{ch:6,type:'mcq',q:"A system is considered RELIABLE if it:",
+ opts:["Meets all user aesthetic preferences","Handles input errors, processing errors, or hardware failures","Supports only 10 users","Uses the latest programming language"],
+ ans:"Handles input errors, processing errors, or hardware failures",
+ explain:"A reliable system gracefully handles input errors, processing errors, and hardware failures."},
+
+{ch:6,type:'mcq',q:"According to UI color guidelines, users are familiar with which pattern?",
+ opts:["Red=go, Yellow=caution, Green=stop","Red=stop, Yellow=caution, Green=go","Blue=stop, Red=go, Green=caution","No standard color pattern"],
+ ans:"Red=stop, Yellow=caution, Green=go",
+ explain:"Rule 4.8: Remember users are familiar with Red=stop, Yellow=caution, Green=go (traffic light metaphor)."},
+
+{ch:6,type:'mcq',q:"A 'combination check' validation rule is performed on:",
+ opts:["A single mandatory field","Two or more fields to ensure consistency","Only numeric fields","Only date fields"],
+ ans:"Two or more fields to ensure consistency",
+ explain:"A combination check (Rule 7.5) is performed on two or more fields to ensure they are consistent or reasonable when considered together."},
+
+{ch:6,type:'mcq',q:"Rule 4 of UI design (Create an Attractive Layout) states that the designer should:",
+ opts:["Use as many bright colors as possible","Use appropriate colors to highlight areas, avoid gaudy and bright colors","Make every element red","Never use hyperlinks"],
+ ans:"Use appropriate colors to highlight different areas; avoid gaudy and bright colors",
+ explain:"Rule 4.1: Use appropriate colors to highlight different areas — avoid gaudy and bright colors."},
+
+{ch:6,type:'mcq',q:"According to UI Rule 6 (Focus on Data Entry Screens), the insertion point should be:",
+ opts:["In the last data entry field","Positioned in the first data entry location","Left blank","In a dialog box"],
+ ans:"Positioned in the first data entry location",
+ explain:"Rule 6.1: Position the insertion point in the first data entry location so users can begin entering data immediately."},
+
+{ch:6,type:'mcq',q:"A 'reasonableness check' identifies values that are:",
+ opts:["Definitely incorrect","Questionable but not necessarily wrong","Out of range","Missing from mandatory fields"],
+ ans:"Questionable but not necessarily wrong",
+ explain:"A reasonableness check (Rule 7.4) identifies values that seem questionable or unusual, but aren't necessarily incorrect (e.g., employee age of 85)."},
+
+{ch:6,type:'mcq',q:"A system is MAINTAINABLE if it is:",
+ opts:["Always online 24/7","Flexible, scalable, and easily modified","The cheapest to build","The fastest to run"],
+ ans:"Flexible, scalable, and easily modified",
+ explain:"A maintainable system is flexible, scalable, and can be easily modified as business needs change."},
+
+// FILL BLANK – Ch6
+{ch:6,type:'fill',q:"The deliverable of the Systems Design phase is called the ______ specification.",
+ ans:"System Design",explain:"The System Design Specification is the deliverable of the Systems Design phase."},
+
+{ch:6,type:'fill',q:"A system that supports business requirements and meets user needs is called ______.",
+ ans:"Effective",explain:"Effective = the system supports business requirements and meets user needs."},
+
+{ch:6,type:'fill',q:"A ______ check can be used to verify that a data item falls between a specified minimum and maximum value.",
+ ans:"Range",explain:"A range check (UI validation Rule 7.3) verifies data falls within an acceptable min-max range."},
+
+{ch:6,type:'fill',q:"A user interface (UI) describes how ______ interact with a computer system.",
+ ans:"Users",explain:"A UI describes how USERS interact with a computer system — it includes all hardware, software, screens, and features involved in that interaction."},
+
+{ch:6,type:'fill',q:"An ______ check ensures that a mandatory data item has been entered and cannot be left blank.",
+ ans:"Existence",explain:"An existence check (Rule 7.1) applies to mandatory data items — the field must not be empty."},
+
+{ch:6,type:'fill',q:"A system is considered ______ if it can handle input errors, processing errors, or hardware failures.",
+ ans:"Reliable",explain:"Reliability = the ability to handle errors and failures gracefully without crashing."},
+
+{ch:6,type:'fill',q:"Rule 3.4 of UI design requires user ______ before data deletion.",
+ ans:"Confirmation",explain:"Rule 3.4: Require user confirmation before data deletion — e.g., display 'Are you sure? (Y/N)'."},
+
+// ENUMERATE – Ch6
+{ch:6,type:'enum',q:"List the THREE goals of Systems Design (what makes a successful system):",
+ items:["Effective – supports business requirements and meets user needs","Reliable – handles input errors, processing errors, or hardware failures","Maintainable – flexible, scalable, and easily modified"],
+ explain:"The three design goals: Effective, Reliable, Maintainable."},
+
+{ch:6,type:'enum',q:"List the SIX main UI Design Rules (Rule numbers and names only):",
+ items:["Rule 1: Create an Interface That Is Easy to Learn and Use","Rule 2: Enhance User Productivity","Rule 3: Provide Users with Help and Feedback","Rule 4: Create an Attractive Layout and Design","Rule 5: Enhance the Interface","Rule 6: Focus on Data Entry Screens"],
+ explain:"The 6 UI design rules cover: Ease of use, Productivity, Help/Feedback, Layout, Enhancement, and Data Entry."},
+
+{ch:6,type:'enum',q:"List the FIVE validation rules described in Rule 7 of the UI Handbook:",
+ items:["Existence Check – ensures mandatory fields are not empty","Data Type Check – ensures data fits the required data type","Range Check – verifies data falls between a minimum and maximum value","Reasonableness Check – identifies values that are questionable but not necessarily wrong","Combination Check – performed on two or more fields to ensure they are consistent"],
+ explain:"The 5 validation rules: Existence, Data Type, Range, Reasonableness, and Combination checks."},
+
+// MATCHING – Ch6
+{ch:6,type:'match',q:"Match each UI design term with its correct description:",
+ pairs:[
+   ["Effective","A system that supports business requirements and meets user needs"],
+   ["Reliable","A system that handles input errors, processing errors, or hardware failures"],
+   ["Maintainable","A system that is flexible, scalable, and easily modified"],
+   ["Existence Check","Validates that a mandatory field has been entered"],
+   ["Range Check","Validates that a value falls between a specified min and max"],
+   ["Reasonableness Check","Identifies values that are questionable but not necessarily wrong"]
+ ],
+ explain:"Core Ch6 matching: 3 design goals (Effective, Reliable, Maintainable) + 3 validation rules."},
+
+// GANTT – Ch6 (design phase project)
+{ch:6,type:'gantt',
+ q:"A design team is working on a new system. Study the task table and Gantt chart representation below, then answer the questions.\n\nTask 1 (UI Mockups): 4 days — Days 1–4\nTask 2 (Data Design): 3 days — Days 1–3 (concurrent with Task 1)\nTask 3 (Validation Rules Design): 2 days — can only start after BOTH Task 1 and Task 2\nTask 4 (System Architecture): 5 days — can only start after Task 3\nTask 5 (Design Spec Document): 3 days — can only start after Task 4",
+ ganttData:{
+   headers:["Task","Description","Days 1-4","Days 5-6","Days 7-11","Days 12-14"],
+   rows:[
+     ["1","UI Mockups","████","","",""],
+     ["2","Data Design","███ ","","",""],
+     ["3","Validation Rules Design","","██","",""],
+     ["4","System Architecture","","","█████",""],
+     ["5","Design Spec Document","","","","███"],
+   ]
+ },
+ subQuestions:[
+   {sq:"Tasks 1 and 2 run at the same time. What type of task pattern is this?",
+    opts:["Dependent tasks","Multiple predecessor tasks","Multiple successor tasks / Concurrent tasks","Milestones"],
+    ans:"Multiple successor tasks / Concurrent tasks",
+    explain:"Tasks 1 and 2 both start at Day 1 (concurrent), making them multiple successor tasks from the project start."},
+   {sq:"Task 3 can only begin after BOTH Task 1 AND Task 2 are finished. What pattern does Task 3 represent?",
+    opts:["Concurrent task","Dependent task","Multiple predecessor task","Milestone"],
+    ans:"Multiple predecessor task",
+    explain:"Task 3 has TWO predecessors (Task 1 and Task 2) — it cannot start until both are done. This is a multiple predecessor pattern."},
+   {sq:"What is the total project duration?",
+    opts:["11 days","14 days","17 days","10 days"],
+    ans:"14 days",
+    explain:"T1&T2 concurrent (Days 1-4) + T3 (Days 5-6) + T4 (Days 7-11) + T5 (Days 12-14) = 14 days total."},
+ ]
+},
+
 ];
 
-function shuffleArray(arr) {
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
+// ═══════════════════════════════════════════════════════
+//  FIX: ensure mcq ans is not duplicated
+// ═══════════════════════════════════════════════════════
+// Clean up any MCQ that has duplicate opts/ans from copy-paste issue
+ALL_QUESTIONS.forEach(q => {
+  if(q.type === 'mcq') {
+    // deduplicate options
+    const seen = [];
+    q.opts = q.opts.filter(o => { if(seen.includes(o)) return false; seen.push(o); return true; });
+  }
+});
+
+// ═══════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════
+let mode = 'study';
+let questions = [];
+let currentIdx = 0;
+let answers = [];
+let timerSec = 3600;
+let timerInterval = null;
+let selectedChapters = [3,4,5,6];
+let examSubmitted = false;
+
+// For matching per-question state
+let matchState = {}; // {idx: {selectedLeft: null, pairs: [{left,right,correct}]}}
+// For gantt sub-question answers
+let ganttAnswers = {}; // {idx: [ans0, ans1, ...]}
+
+// ─── Chapter toggle ───
+function toggleChapter(ch, btn) {
+  if(selectedChapters.includes(ch)) {
+    if(selectedChapters.length > 1) {
+      selectedChapters = selectedChapters.filter(c=>c!==ch);
+      btn.classList.remove('active');
+    }
+  } else {
+    selectedChapters.push(ch);
+    btn.classList.add('active');
+  }
+}
+
+function confirmStart() { launchMode(mode); }
+
+function launchMode(m) {
+  mode = m;
+  examSubmitted = false;
+  questions = ALL_QUESTIONS.filter(q => selectedChapters.includes(q.ch));
+  if(questions.length === 0){ alert("Please select at least one chapter."); return; }
+  // shuffle
+  questions = shuffle([...questions]);
+  answers = questions.map(q => {
+    if(q.type==='mcq') return null;
+    if(q.type==='fill') return '';
+    if(q.type==='enum') return false; // revealed?
+    if(q.type==='match') return null;
+    if(q.type==='pdt') return {shown:false};
+    if(q.type==='gantt') return q.subQuestions.map(()=>null);
+    return null;
+  });
+  matchState = {};
+  ganttAnswers = {};
+  currentIdx = 0;
+  timerSec = 3600;
+
+  document.getElementById('homeScreen').style.display='none';
+  document.getElementById('examScreen').style.display='block';
+  document.getElementById('modeLabelTop').textContent = m==='study'?'Study Mode':'Exam Mode';
+  document.getElementById('timerBox').style.display = m==='exam'?'block':'none';
+  document.getElementById('scoreBadge').style.display = m==='study'?'block':'none';
+  document.getElementById('submitBtn').style.display = m==='exam'?'inline-block':'none';
+  document.getElementById('resultPanel').style.display='none';
+
+  buildTypeTabs();
+  if(m==='exam') startTimer();
+  renderQuestion();
+}
+
+function goHome(){
+  stopTimer();
+  document.getElementById('homeScreen').style.display='block';
+  document.getElementById('examScreen').style.display='none';
+}
+
+// ─── Shuffle ───
+function shuffle(arr){
+  for(let i=arr.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]]=[arr[j],arr[i]];
   }
   return arr;
 }
 
-let examQuestions = RAW_QUESTIONS.map(q => {
-  const shuffledOpts = shuffleArray([...q.options]);
-  return { text: q.text, options: shuffledOpts, correctText: q.correctText };
-});
-
-const total = examQuestions.length;
-let currentIndex = 0;
-let userSelections = new Array(total).fill(null);
-
-const questionTextEl = document.getElementById("questionText");
-const optionsContainer = document.getElementById("optionsContainer");
-const currentQSpan = document.getElementById("currentQNumber");
-const totalQSpan = document.getElementById("totalQCount");
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
-const clearBtn = document.getElementById("clearChoiceBtn");
-const submitBtn = document.getElementById("submitExamBtn");
-const resultPanel = document.getElementById("resultPanel");
-const timerDisplay = document.getElementById("timerDisplay");
-
-totalQSpan.textContent = total;
-let timeSeconds = 60 * 60;
-let timerInterval = null;
-
-function formatTime(sec) {
-  let mins = Math.floor(sec / 60);
-  let remain = sec % 60;
-  return `${mins.toString().padStart(2,'0')}:${remain.toString().padStart(2,'0')}`;
+// ─── Type tabs ───
+const TYPE_LABELS = {mcq:'Multiple Choice',fill:'Fill in the Blank',enum:'Enumerate',match:'Matching',pdt:'Process Description Tools',gantt:'Gantt Chart'};
+function buildTypeTabs(){
+  const types = [...new Set(questions.map(q=>q.type))];
+  const container = document.getElementById('typeTabs');
+  container.innerHTML = types.map(t=>`<div class="type-tab" id="tab_${t}" onclick="jumpToType('${t}')">${TYPE_LABELS[t]||t}</div>`).join('');
 }
-function startTimer() {
-  if (timerInterval) clearInterval(timerInterval);
-  timerInterval = setInterval(() => {
-    if (timeSeconds <= 0) {
-      clearInterval(timerInterval);
-      timerDisplay.textContent = "00:00";
-      alert("Time is up! Submitting exam.");
-      finishExam();
-    } else {
-      timeSeconds--;
-      timerDisplay.textContent = formatTime(timeSeconds);
-    }
-  }, 1000);
+function updateTypeTabs(){
+  const types = [...new Set(questions.map(q=>q.type))];
+  types.forEach(t=>{
+    const tab = document.getElementById('tab_'+t);
+    if(!tab) return;
+    tab.classList.remove('active','done');
+    const qsOfType = questions.filter(q=>q.type===t);
+    if(questions[currentIdx].type===t) tab.classList.add('active');
+  });
 }
-function stopTimer() { if (timerInterval) clearInterval(timerInterval); timerInterval = null; }
-function finishExam() {
+function jumpToType(t){
+  const idx = questions.findIndex(q=>q.type===t);
+  if(idx>=0){ currentIdx=idx; renderQuestion(); }
+}
+
+// ─── Timer ───
+function startTimer(){
   stopTimer();
-  let score = 0;
-  for (let i = 0; i < total; i++) if (userSelections[i] && userSelections[i] === examQuestions[i].correctText) score++;
-  resultPanel.style.display = "block";
-  resultPanel.innerHTML = `<div style="background:#e6f3e6; padding:14px; border-radius:50px;">✅ Exam submitted! Score: ${score} / ${total} (${Math.round(score/total*100)}%)</div>`;
-  prevBtn.disabled = nextBtn.disabled = clearBtn.disabled = submitBtn.disabled = true;
-  document.querySelectorAll('input[type="radio"]').forEach(r => r.disabled = true);
+  timerInterval = setInterval(()=>{
+    timerSec--;
+    const m=Math.floor(timerSec/60), s=timerSec%60;
+    document.getElementById('timerBox').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if(timerSec<=0){ stopTimer(); alert("Time is up!"); finalizeExam(); }
+  },1000);
 }
-function applyFeedback() {
-  const selected = userSelections[currentIndex];
-  const correctAns = examQuestions[currentIndex].correctText;
-  const items = document.querySelectorAll('.option-item');
-  items.forEach(div => { div.classList.remove('correct-user-choice','wrong-user-choice','correct-answer-display'); const icon = div.querySelector('.feedback-icon'); if(icon) icon.remove(); });
-  if (!selected) return;
-  const isUserCorrect = (selected === correctAns);
-  items.forEach(div => {
-    const optSpan = div.querySelector('.option-text');
-    let optText = optSpan.innerText.replace(/[✓✗]/g,'').trim();
-    if (optText === correctAns) {
-      div.classList.add('correct-answer-display');
-      if (!div.querySelector('.feedback-icon')) { let ic = document.createElement('span'); ic.className = 'feedback-icon icon-correct'; ic.innerHTML = ' ✓'; optSpan.appendChild(ic); }
+function stopTimer(){ clearInterval(timerInterval); timerInterval=null; }
+
+// ─── Navigate ───
+function navigate(delta){
+  const newIdx = currentIdx+delta;
+  if(newIdx>=0 && newIdx<questions.length){ currentIdx=newIdx; renderQuestion(); }
+}
+function clearAnswer(){
+  const q = questions[currentIdx];
+  if(q.type==='mcq'){ answers[currentIdx]=null; renderQuestion(); }
+  else if(q.type==='fill'){ answers[currentIdx]=''; renderQuestion(); }
+  else if(q.type==='match'){ matchState[currentIdx]=null; renderQuestion(); }
+}
+
+// ─── Score badge (study mode) ───
+function updateScore(){
+  if(mode!=='study') return;
+  let correct=0, answered=0;
+  questions.forEach((q,i)=>{
+    if(q.type==='mcq' && answers[i]!==null){
+      answered++; if(answers[i]===q.ans) correct++;
+    }
+    if(q.type==='gantt' && Array.isArray(answers[i])){
+      q.subQuestions.forEach((sq,si)=>{
+        if(answers[i][si]!==null){ answered++; if(answers[i][si]===sq.ans) correct++; }
+      });
     }
   });
-  items.forEach(div => {
-    const optSpan = div.querySelector('.option-text');
-    let optText = optSpan.innerText.replace(/[✓✗]/g,'').trim();
-    if (optText === selected) {
-      if (isUserCorrect) { div.classList.add('correct-user-choice'); if (!div.querySelector('.feedback-icon')) { let ic = document.createElement('span'); ic.className = 'feedback-icon icon-correct'; ic.innerHTML = ' ✓'; optSpan.appendChild(ic); } }
-      else { div.classList.add('wrong-user-choice'); if (!div.querySelector('.feedback-icon')) { let ic = document.createElement('span'); ic.className = 'feedback-icon icon-wrong'; ic.innerHTML = ' ✗'; optSpan.appendChild(ic); } }
+  document.getElementById('scoreBadge').textContent=`Score: ${correct} correct`;
+}
+
+// ═══════════════════════════════════════════════════════
+//  RENDER QUESTION
+// ═══════════════════════════════════════════════════════
+function renderQuestion(){
+  const q = questions[currentIdx];
+  document.getElementById('qNum').textContent = currentIdx+1;
+  document.getElementById('qTotal').textContent = questions.length;
+  document.getElementById('progressFill').style.width = ((currentIdx+1)/questions.length*100)+'%';
+  document.getElementById('prevBtn').disabled = currentIdx===0;
+  document.getElementById('nextBtn').textContent = currentIdx===questions.length-1 ? '⏩ Last':'Next ▶';
+  updateTypeTabs();
+  updateScore();
+
+  const body = document.getElementById('qBody');
+  const typeLabel = `<div class="q-type-label">${TYPE_LABELS[q.type]||q.type} · Ch${q.ch}</div>`;
+
+  if(q.type==='mcq') body.innerHTML = typeLabel + renderMCQ(q, currentIdx);
+  else if(q.type==='fill') body.innerHTML = typeLabel + renderFill(q, currentIdx);
+  else if(q.type==='enum') body.innerHTML = typeLabel + renderEnum(q, currentIdx);
+  else if(q.type==='match') body.innerHTML = typeLabel + renderMatch(q, currentIdx);
+  else if(q.type==='pdt') body.innerHTML = typeLabel + renderPDT(q, currentIdx);
+  else if(q.type==='gantt') body.innerHTML = typeLabel + renderGantt(q, currentIdx);
+
+  attachListeners();
+}
+
+// ─── MCQ ───
+function renderMCQ(q, idx){
+  const letters=['A','B','C','D','E'];
+  const userAns = answers[idx];
+  const showFeedback = mode==='study' && userAns!==null;
+  let html = `<div class="q-text">${esc(q.q)}</div><div class="options-list">`;
+  (q.opts||[]).forEach((opt,i)=>{
+    let cls='option-item';
+    let icon='';
+    if(showFeedback){
+      if(opt===q.ans){ cls+=' opt-show-correct'; icon=' ✓'; }
+      if(opt===userAns && userAns!==q.ans){ cls+=' opt-wrong'; icon=' ✗'; }
+      if(opt===userAns && userAns===q.ans){ cls+=' opt-correct'; icon=' ✓'; }
+    }
+    const checked = userAns===opt;
+    html+=`<div class="${cls}" onclick="pickMCQ(${idx},'${esc2(opt)}')">
+      <input type="radio" name="mcq_${idx}" value="${esc(opt)}" ${checked?'checked':''} ${examSubmitted?'disabled':''}>
+      <span class="opt-letter">${letters[i]}.</span>
+      <span class="opt-text">${esc(opt)}${icon?`<span style="font-weight:700;color:${icon===' ✓'?'#155724':'#721c24'}">${icon}</span>`:''}</span>
+    </div>`;
+  });
+  html+='</div>';
+  if(showFeedback && q.explain){
+    html+=`<div class="study-explain"><strong>💡 Explanation:</strong> ${esc(q.explain)}</div>`;
+  }
+  return html;
+}
+function pickMCQ(idx, val){
+  if(examSubmitted) return;
+  answers[idx]=val;
+  renderQuestion();
+}
+
+// ─── FILL ───
+function renderFill(q, idx){
+  const userAns = answers[idx]||'';
+  const checked = answers[idx+'_checked'];
+  let feedbackHtml='';
+  if(checked){
+    const correct = userAns.trim().toLowerCase()===q.ans.toLowerCase();
+    feedbackHtml=`<div class="feedback-box ${correct?'feedback-correct':'feedback-wrong'}">${correct?'✅ Correct!':'❌ Incorrect. Correct answer: '+esc(q.ans)}</div>`;
+    if(mode==='study' && q.explain) feedbackHtml+=`<div class="study-explain"><strong>💡 Explanation:</strong> ${esc(q.explain)}</div>`;
+  }
+  return `<div class="q-text">${esc(q.q)}</div>
+  <input class="blank-input ${checked?(userAns.trim().toLowerCase()===q.ans.toLowerCase()?'correct':'wrong'):''}"
+    id="fillInput_${idx}" type="text" value="${esc(userAns)}" placeholder="Type your answer..."
+    ${examSubmitted?'disabled':''}
+    oninput="answers[${idx}]=this.value"
+    onkeydown="if(event.key==='Enter')checkFill(${idx})">
+  <br><button class="blank-check-btn" onclick="checkFill(${idx})" ${examSubmitted?'disabled':''}>Check Answer</button>
+  ${feedbackHtml}`;
+}
+function checkFill(idx){
+  answers[idx+'_checked']=true;
+  renderQuestion();
+}
+
+// ─── ENUMERATE ───
+function renderEnum(q, idx){
+  const revealed = answers[idx]===true;
+  let html = `<div class="q-text">${esc(q.q)}</div>`;
+  html+=`<ul class="enum-list">`;
+  q.items.forEach((item,i)=>{
+    html+=`<li class="${revealed?'enum-visible':'enum-hidden'}"><span class="enum-num">${i+1}.</span><span>${esc(item)}</span></li>`;
+  });
+  html+=`</ul>`;
+  if(!revealed){
+    html+=`<button class="reveal-btn" onclick="revealEnum(${idx})">👁 Reveal Answers</button>`;
+  } else {
+    html+=`<button class="reveal-btn" onclick="answers[${idx}]=false;renderQuestion()">🙈 Hide Answers</button>`;
+    if(mode==='study'&&q.explain) html+=`<div class="study-explain"><strong>💡 Explanation:</strong> ${esc(q.explain)}</div>`;
+  }
+  return html;
+}
+function revealEnum(idx){ answers[idx]=true; renderQuestion(); }
+
+// ─── MATCHING ───
+function renderMatch(q, idx){
+  if(!matchState[idx]){
+    matchState[idx]={selectedLeft:null, matched:[], score:0, done:false, showAll:false};
+  }
+  const state = matchState[idx];
+  const pairs = q.pairs;
+  const leftItems = pairs.map(p=>p[0]);
+  const rightItems = shuffle([...pairs.map(p=>p[1])]);
+
+  let html=`<div class="q-text">${esc(q.q)}</div>`;
+
+  if(state.showAll || examSubmitted){
+    // show all correct answers in a table
+    html+=`<table style="width:100%;border-collapse:collapse;font-size:.88rem;margin-bottom:14px">
+    <tr><th style="background:#1e4a76;color:#fff;padding:8px;border:1px solid #c5d5e5;text-align:left">Term</th>
+        <th style="background:#1e4a76;color:#fff;padding:8px;border:1px solid #c5d5e5;text-align:left">Match</th></tr>`;
+    pairs.forEach(p=>{
+      html+=`<tr><td style="padding:8px;border:1px solid #d0dce8;background:#eef2ff;font-weight:600">${esc(p[0])}</td>
+                 <td style="padding:8px;border:1px solid #d0dce8;background:#fff8ec">${esc(p[1])}</td></tr>`;
+    });
+    html+='</table>';
+    if(mode==='study'&&q.explain) html+=`<div class="study-explain"><strong>💡 Explanation:</strong> ${esc(q.explain)}</div>`;
+    html+=`<button class="match-show-btn" onclick="matchState[${idx}].showAll=false;renderQuestion()">🎮 Try Interactive</button>`;
+    return html;
+  }
+
+  const matchedLefts = state.matched.map(m=>m.left);
+  const matchedRights = state.matched.map(m=>m.right);
+
+  html+=`<div style="font-size:.82rem;color:#5a7a90;margin-bottom:10px">Click a term on the LEFT, then click its match on the RIGHT.</div>`;
+  html+=`<div class="match-grid"><div>`;
+  html+=`<div class="match-col-header">Terms</div>`;
+  leftItems.forEach((item)=>{
+    const m = state.matched.find(x=>x.left===item);
+    let cls='match-left-item';
+    if(m) cls += m.correct?' matched-correct':' matched-wrong';
+    else if(state.selectedLeft===item) cls+=' selected';
+    html+=`<div class="${cls}" onclick="matchClickLeft(${idx},'${esc2(item)}')">${esc(item)}${m?(' → '+esc(m.right)):''}</div>`;
+  });
+  html+=`</div><div>`;
+  html+=`<div class="match-col-header">Definitions</div>`;
+  rightItems.forEach((item)=>{
+    const used = matchedRights.includes(item);
+    html+=`<div class="match-right-item ${used?'used':''}" onclick="matchClickRight(${idx},'${esc2(item)}')">${esc(item)}</div>`;
+  });
+  html+=`</div></div>`;
+
+  if(state.matched.length>0){
+    const correct=state.matched.filter(m=>m.correct).length;
+    html+=`<div style="font-size:.85rem;color:#1e4663;font-weight:600;margin-bottom:8px">Matched: ${state.matched.length}/${pairs.length} · Correct: ${correct}</div>`;
+  }
+  if(state.done){
+    const correct=state.matched.filter(m=>m.correct).length;
+    html+=`<div class="feedback-box ${correct===pairs.length?'feedback-correct':'feedback-wrong'}">
+      ${correct===pairs.length?'✅ Perfect match!':'❌ Some are wrong. Score: '+correct+'/'+pairs.length}</div>`;
+  }
+  html+=`<button class="match-show-btn" onclick="matchState[${idx}].showAll=true;renderQuestion()">📖 Show All Answers</button>`;
+  return html;
+}
+function matchClickLeft(idx, item){
+  if(!matchState[idx]) matchState[idx]={selectedLeft:null,matched:[],done:false,showAll:false};
+  const state=matchState[idx];
+  if(state.matched.find(m=>m.left===item)) return;
+  state.selectedLeft = state.selectedLeft===item ? null : item;
+  renderQuestion();
+}
+function matchClickRight(idx, item){
+  if(!matchState[idx]) return;
+  const state=matchState[idx];
+  const q=questions[idx];
+  if(!state.selectedLeft) return;
+  if(state.matched.find(m=>m.right===item)) return;
+  const correctRight = q.pairs.find(p=>p[0]===state.selectedLeft)?.[1];
+  state.matched.push({left:state.selectedLeft, right:item, correct:item===correctRight});
+  state.selectedLeft=null;
+  if(state.matched.length===q.pairs.length) state.done=true;
+  renderQuestion();
+}
+
+// ─── PROCESS DESCRIPTION TOOLS ───
+function renderPDT(q, idx){
+  if(!answers[idx]) answers[idx]={shown:{},activeTask:0};
+  const state=answers[idx];
+  let html=`<div class="q-text">${esc(q.q)}</div>`;
+  html+=`<div class="pdt-label">Scenario:</div><div class="pdt-scenario">${esc(q.scenario)}</div>`;
+  html+=`<div class="pdt-tabs">`;
+  q.tasks.forEach((t,i)=>{
+    html+=`<div class="pdt-tab ${state.activeTask===i?'active':''}" onclick="pdtSetTab(${idx},${i})">${t.label}</div>`;
+  });
+  html+=`</div>`;
+  const task=q.tasks[state.activeTask];
+  html+=`<div class="pdt-label">Write your answer below (${task.label}):</div>`;
+  html+=`<div class="pdt-answer-area"><textarea id="pdtTA_${idx}_${state.activeTask}" placeholder="Write your ${task.label} here...">${state['text_'+state.activeTask]||''}</textarea></div>`;
+  html+=`<button class="pdt-show-sol" onclick="pdtShowSolution(${idx},${state.activeTask})">📋 Show Solution</button>`;
+  if(state.shown[state.activeTask]){
+    html+=`<div class="solution-box"><div style="font-weight:700;color:#1b3a20;margin-bottom:8px">✅ Model Solution – ${esc(task.label)}:</div><pre>${esc(task.solution)}</pre></div>`;
+    if(mode==='study'&&q.explain) html+=`<div class="study-explain"><strong>💡 Tip:</strong> ${esc(q.explain)}</div>`;
+  }
+  return html;
+}
+function pdtSetTab(idx,ti){
+  const ta=document.getElementById(`pdtTA_${idx}_${answers[idx].activeTask}`);
+  if(ta) answers[idx]['text_'+answers[idx].activeTask]=ta.value;
+  answers[idx].activeTask=ti;
+  renderQuestion();
+}
+function pdtShowSolution(idx,ti){
+  const ta=document.getElementById(`pdtTA_${idx}_${ti}`);
+  if(ta) answers[idx]['text_'+ti]=ta.value;
+  if(!answers[idx].shown) answers[idx].shown={};
+  answers[idx].shown[ti]=true;
+  renderQuestion();
+}
+
+// ─── GANTT ───
+function renderGantt(q, idx){
+  if(!ganttAnswers[idx]) ganttAnswers[idx]=q.subQuestions.map(()=>null);
+  let html=`<div class="q-text">${esc(q.q)}</div>`;
+  // Draw Gantt table
+  const gd=q.ganttData;
+  html+=`<div class="gantt-wrap"><table class="gantt-table"><thead><tr>`;
+  gd.headers.forEach(h=>html+=`<th>${esc(h)}</th>`);
+  html+=`</tr></thead><tbody>`;
+  gd.rows.forEach(row=>{
+    html+=`<tr>`;
+    row.forEach((cell,ci)=>{
+      if(ci>=2 && cell.trim()){
+        html+=`<td><div class="gantt-bar" style="width:${cell.replace(/[^█]/g,'').length*18}px"></div></td>`;
+      } else {
+        html+=`<td>${esc(cell)}</td>`;
+      }
+    });
+    html+=`</tr>`;
+  });
+  html+=`</tbody></table></div>`;
+
+  // Sub-questions
+  const letters=['A','B','C','D'];
+  q.subQuestions.forEach((sq,si)=>{
+    const userAns=ganttAnswers[idx][si];
+    const showFb=mode==='study'&&userAns!==null;
+    html+=`<div style="background:#f8fafc;border:1.5px solid #dde5ef;border-radius:16px;padding:14px 16px;margin-bottom:14px">`;
+    html+=`<div class="gantt-q-text">${si+1}. ${esc(sq.sq)}</div>`;
+    html+=`<div class="gantt-options">`;
+    sq.opts.forEach((opt,oi)=>{
+      let cls='gantt-opt';
+      let icon='';
+      if(showFb){
+        if(opt===sq.ans){cls+=' opt-show-correct';icon=' ✓';}
+        if(opt===userAns&&userAns!==sq.ans){cls+=' opt-wrong';icon=' ✗';}
+        if(opt===userAns&&userAns===sq.ans){cls+=' opt-correct';icon=' ✓';}
+      }
+      html+=`<div class="${cls}" onclick="pickGantt(${idx},${si},'${esc2(opt)}')">
+        <input type="radio" name="gantt_${idx}_${si}" ${userAns===opt?'checked':''} ${examSubmitted?'disabled':''}>
+        <span class="opt-letter">${letters[oi]}.</span>
+        <span class="opt-text">${esc(opt)}${icon?`<span style="font-weight:700;color:${icon===' ✓'?'#155724':'#721c24'}">${icon}</span>`:''}</span>
+      </div>`;
+    });
+    html+=`</div>`;
+    if(showFb&&sq.explain) html+=`<div class="study-explain"><strong>💡 Explanation:</strong> ${esc(sq.explain)}</div>`;
+    html+=`</div>`;
+  });
+  return html;
+}
+function pickGantt(idx,si,val){
+  if(examSubmitted) return;
+  if(!ganttAnswers[idx]) ganttAnswers[idx]=questions[idx].subQuestions.map(()=>null);
+  ganttAnswers[idx][si]=val;
+  answers[idx]=ganttAnswers[idx];
+  renderQuestion();
+}
+
+// ─── Attach event listeners ───
+function attachListeners(){
+  // Textarea auto-save for PDT
+  document.querySelectorAll('[id^="pdtTA_"]').forEach(ta=>{
+    ta.addEventListener('input', e=>{
+      const parts=e.target.id.split('_');
+      const idx=parseInt(parts[1]), ti=parseInt(parts[2]);
+      if(answers[idx]) answers[idx]['text_'+ti]=e.target.value;
+    });
+  });
+}
+
+// ─── Submit ───
+function submitExam(){
+  if(!confirm("Submit exam? You cannot change answers after submitting.")) return;
+  stopTimer();
+  examSubmitted=true;
+  finalizeExam();
+}
+
+function finalizeExam(){
+  stopTimer();
+  examSubmitted=true;
+  let mcqCorrect=0, mcqTotal=0, ganttCorrect=0, ganttTotal=0, fillCorrect=0, fillTotal=0;
+  questions.forEach((q,i)=>{
+    if(q.type==='mcq'){mcqTotal++;if(answers[i]===q.ans)mcqCorrect++;}
+    if(q.type==='fill'){fillTotal++;if(answers[i]&&answers[i].trim().toLowerCase()===q.ans.toLowerCase())fillCorrect++;}
+    if(q.type==='gantt'&&Array.isArray(answers[i])){
+      q.subQuestions.forEach((sq,si)=>{ganttTotal++;if(answers[i][si]===sq.ans)ganttCorrect++;});
     }
   });
+  const total=mcqTotal+ganttTotal+fillTotal;
+  const correct=mcqCorrect+ganttCorrect+fillCorrect;
+  const pct=total>0?Math.round(correct/total*100):0;
+  const panel=document.getElementById('resultPanel');
+  panel.style.display='block';
+  panel.innerHTML=`
+    <div class="result-score">${pct}%</div>
+    <div class="result-msg">Exam submitted! You scored ${correct} out of ${total} auto-graded questions.</div>
+    <div class="result-breakdown">
+      <div class="rb-card"><div class="rb-num">${mcqCorrect}/${mcqTotal}</div><div class="rb-label">MCQ</div></div>
+      <div class="rb-card"><div class="rb-num">${fillCorrect}/${fillTotal}</div><div class="rb-label">Fill Blank</div></div>
+      <div class="rb-card"><div class="rb-num">${ganttCorrect}/${ganttTotal}</div><div class="rb-label">Gantt</div></div>
+    </div>
+    <div style="font-size:.82rem;color:#8ba0b0;margin-top:10px">Note: Enumerate, Matching, and Process Description questions are self-assessed.</div>
+    <button class="start-btn" style="margin-top:16px" onclick="goHome()">🏠 Back to Home</button>`;
+  renderQuestion();
 }
-function renderCurrent() {
-  const q = examQuestions[currentIndex];
-  questionTextEl.textContent = q.text;
-  const letters = ['A','B','C','D'];
-  let html = '';
-  q.options.forEach((opt, idx) => {
-    const letter = letters[idx];
-    const checked = (userSelections[currentIndex] === opt);
-    html += `<div class="option-item"><input type="radio" name="questionOption" value="${escapeHtml(opt)}" id="opt_${idx}" ${checked ? 'checked' : ''}><span class="option-letter">${letter}.</span><span class="option-text">${escapeHtml(opt)}</span></div>`;
-  });
-  optionsContainer.innerHTML = html;
-  currentQSpan.textContent = currentIndex+1;
-  document.querySelectorAll('input[name="questionOption"]').forEach(radio => radio.addEventListener('change', (e) => { userSelections[currentIndex] = e.target.value; applyFeedback(); }));
-  document.querySelectorAll('.option-item').forEach(item => item.addEventListener('click', (e) => { const radio = item.querySelector('input[type="radio"]'); if(radio && !radio.checked){ radio.checked=true; userSelections[currentIndex]=radio.value; const ev=new Event('change'); radio.dispatchEvent(ev); } }));
-  if (userSelections[currentIndex]) applyFeedback();
+
+// ─── Helpers ───
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 }
-function escapeHtml(str) { return str.replace(/[&<>]/g, m => m==='&'?'&amp;':m==='<'?'&lt;':'&gt;'); }
-function clearChoice() { userSelections[currentIndex] = null; renderCurrent(); }
-function navigate(delta) {
-  let newIdx = currentIndex + delta;
-  if (newIdx >=0 && newIdx < total) { currentIndex = newIdx; renderCurrent(); }
-  nextBtn.textContent = (currentIndex === total-1) ? "⏩ Last" : "Next ▶";
+function esc2(s){
+  return String(s).replace(/'/g,"\\'").replace(/"/g,'&quot;');
 }
-prevBtn.onclick = () => navigate(-1);
-nextBtn.onclick = () => { if (currentIndex < total-1) navigate(1); };
-clearBtn.onclick = clearChoice;
-submitBtn.onclick = () => { if(confirm("Submit exam? You cannot change answers after.")) finishExam(); };
-renderCurrent();
-startTimer();
+
+// ─── init ───
+document.getElementById('homeScreen').style.display='block';
+document.getElementById('examScreen').style.display='none';
 </script>
 </body>
 </html>
